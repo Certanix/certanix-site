@@ -236,6 +236,22 @@ certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release
 certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.json --standalone --key certanix-hsm.pub</pre>
   </section>
 
+  <!--
+    THIRD SAMPLE (verify-pack-context Z.3, Option 1, decided by Axel on 2026-11-24): the
+    robot-arm pack with a stated purpose, schema 1.16, signed on the YubiHSM by Axel on
+    2026-11-24. Added beside the other samples; nothing replaced. The caption's purpose and
+    counts are read from the signed fields (tools/test_sample_purpose.py).
+  -->
+  <section id="sample-purpose">
+    <h2>A third sample: a stated purpose</h2>
+    <p>The same open robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run again in MuJoCo simulation with a stated purpose: 8 scenarios, 5 passed and 3 failed, signed with the Certanix key above on 2026-11-24. The pack declares the purpose at 2026-11-23T16:12:24Z and the run at 2026-11-23T16:12:31Z, as its producer stated them. Once it has verified, the page shows the purpose under the result, with who wrote it. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. Open research model in simulation, not a customer system.</p>
+    <p>The purpose, as the pack states it: <q>Test of a learned robot-arm control policy (ACT, from LeRobot) on the ALOHA transfer-cube task, to show how a manipulation policy behaves across task variations in simulation.</q></p>
+    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped-purpose.evidence-pack.json" download>Download the pack</a> (pack schema 1.16), then verify it above or on the command line:</p>
+<pre>certanix-verify show wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped-purpose.evidence-pack.json --key certanix-hsm.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">992de93f23c4ad2f5d14480bab52a999862684984eedd1d170f49869395a447e</div>
+  </section>
+
   <div class="registry bottom"></div>
 
   <footer>
