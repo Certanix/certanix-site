@@ -252,6 +252,37 @@ certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.jso
     <div class="mono">992de93f23c4ad2f5d14480bab52a999862684984eedd1d170f49869395a447e</div>
   </section>
 
+  <!--
+    FOURTH SAMPLE (held-releases R1, released by Axel on 2026-12-08): a Drone Readiness
+    acceptance pack, release B, GNSS degradation battery, schema 1.15, signed on the YubiHSM
+    with the host offline. Added beside the other samples; nothing replaced. The caption is read
+    from the signed fields (tools/test_sample_drone.py).
+  -->
+  <section id="sample-drone">
+    <h2>A fourth sample: a drone flight controller in simulation</h2>
+    <p>A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z and signed with the Certanix key above. The pack states its own limits: its assurance target reads <q>none: release evidence of SITL tests, not of any aircraft</q>, the body is <q>ArduPilot SITL quad model (simulated body)</q>, and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft.</p>
+    <p><a href="sample/drone-readiness-release-b-gnss-jamming.evidence-pack.json" download>Download the pack</a> (pack schema 1.15), then verify it above or on the command line:</p>
+<pre>certanix-verify show drone-readiness-release-b-gnss-jamming.evidence-pack.json --key certanix-hsm.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">3dcef48c3ecd71459ba24042613f469bf90b4be9dd55495e59097b0a94f768b9</div>
+  </section>
+
+  <!--
+    FIFTH SAMPLE (held-releases R1, released by Axel on 2026-12-08): the voice pack with a
+    stated purpose, schema 1.16, signed on the YubiHSM on 2026-11-24 (verify-pack-context Z.1).
+    Added beside the other samples; nothing replaced. The caption's purpose and counts are read
+    from the signed fields (tools/test_sample_voice.py).
+  -->
+  <section id="sample-voice">
+    <h2>A fifth sample: a voice-control model with a stated purpose</h2>
+    <p>A keyword-spotting model (Arm ML-Zoo DS-CNN Small, Apache-2.0) on clips from Speech Commands v0.02 (Warden 2018, CC BY 4.0) under silence-stress conditions: 16 scenarios, 6 passed and 10 failed, signed with the Certanix key above on 2026-11-24. The pack declares the purpose at 2026-11-24T13:17:11Z and the run at 2026-11-24T13:17:12Z, as its producer stated them. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. The pack carries no audio and no model weights, only their digests. Open model and public dataset, not a customer system.</p>
+    <p>The purpose, as the pack states it: <q>Test of a keyword-spotting model (Arm DS-CNN Small) on Speech Commands clips under silence-stress conditions, to show how a voice-control model behaves when the input is quiet or near-silent.</q></p>
+    <p><a href="sample/audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.evidence-pack.json" download>Download the pack</a> (pack schema 1.16), then verify it above or on the command line:</p>
+<pre>certanix-verify show audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.evidence-pack.json --key certanix-hsm.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">08fda28d56c2800cf01b4cb6e4daa40c90ec34d0a5a9a951fd3f923e886e6c9c</div>
+  </section>
+
   <div class="registry bottom"></div>
 
   <footer>

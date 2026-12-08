@@ -1,0 +1,187 @@
+{
+  "@context": "https://schema.certanix.eu/v1/evidence-context.jsonld",
+  "@type": "EvidencePack",
+  "artefacts": [
+    {
+      "cid": "sha256:30de94980e7d6cecd1cc9def8bcca5496a50cb919efc62aa588c882deaa683b6",
+      "type": "sitl-trace:degradation_transit_d30_o20_w120-r1"
+    },
+    {
+      "cid": "sha256:50182f893bb058be790f1106fe7d353c5dc4ab120be291fe870f8db463f05856",
+      "type": "sitl-trace:degradation_transit_d30_o20_w120-r2"
+    },
+    {
+      "cid": "sha256:eeb25fd05b46fb7f56263195bd797497866a78a2ca1fd5ab9460f470757bd932",
+      "type": "sitl-trace:degradation_transit_d90_o20_w120-r1"
+    },
+    {
+      "cid": "sha256:56c13dfbd472f05442d2c7d8c88a447b73a4d68de7622b6004055f4777ce4c4e",
+      "type": "sitl-trace:degradation_transit_d90_o20_w120-r2"
+    },
+    {
+      "cid": "sha256:77f0588094f97a9b99fa89434bf9e4f121b1eded4e01a9eb42508fca0a14b759",
+      "type": "sitl-trace-bundle"
+    }
+  ],
+  "campaign": {
+    "adversarial_robustness_score": null,
+    "assurance_target": "none: release evidence of SITL tests, not of any aircraft",
+    "campaign_id": "manufacturer-a-quadcopter-gps_degradation",
+    "dataset_diversity_score": null,
+    "dataset_diversity_uplift": null,
+    "environments_per_scenario": 1,
+    "explainability_coverage": null,
+    "scenario_pass_rate": 1.0,
+    "scenarios_executed": 4,
+    "tail_probability_estimate": null,
+    "total_simulation_hours": 0.0
+  },
+  "compliance_mappings": {
+    "ai_act_annex_iv": {},
+    "annex_iv_clauses": [],
+    "do_178c": null,
+    "easa_l2_ml": {}
+  },
+  "id": "evp:sitl:manufacturer-a-quadcopter-gps_degradation:2026-11-13T17:45:39Z",
+  "provenance": {
+    "build_identity": {
+      "build_digest": "0d607efc7f44c1ac32c907fce0dc62cc38a8efc784d2bb816a66e70f213a41ee",
+      "source_commit": "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538",
+      "toolchain_digest": "sha256:8edc99ccc17da044acb076678eb059bae6cb4be7ed51fcb7a69ec9c24f002e51"
+    },
+    "component_versions": {
+      "autopilot": "ArduPilot built by the Certanix CI step from source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538 (provenance.build_identity)",
+      "battery": "gps_degradation: 2 cells, each run 2 times; scenario set sha256 a1fb208fe22912d87c39cc7ddcce5f90aa05ee523addd95245f3f09329d4cfca (certanix/ci/sitl-batteries.json)",
+      "certanix_sitl": "0.1.0, in the ci-step-sitl image (build_identity.toolchain_digest)",
+      "failsafe_parameters_echoed": "{\"FS_EKF_ACTION\": 1.0, \"FS_EKF_THRESH\": 0.800000011920929, \"FS_GCS_ENABLE\": 0.0, \"FS_GCS_TIMEOUT\": 5.0}",
+      "repeat_agreement": "2 of 2 cells gave the same pass or fail verdict in every run (2 runs per cell)",
+      "scoring_receipt": "packages/certanix-sitl/SCORING.md, revision 3 (steady window)",
+      "sitl_model": "ArduPilot SITL --model quad, lockstep, speedup 1"
+    },
+    "harness": {
+      "capabilities": [
+        "estimator_state",
+        "gnss_output_injection",
+        "link_injection",
+        "simulator_truth",
+        "vehicle_mode"
+      ],
+      "harness_class": "sim-sitl-ardupilot",
+      "provider": "ardupilot",
+      "reproducibility_claim": "not-claimed"
+    },
+    "platform_family": "linux-x86_64",
+    "platform_version": "certanix-beta@4ec0c50",
+    "quantum_job_ids": [],
+    "ran_at": "2026-11-13T17:45:39Z",
+    "ran_on": "ArduPilot SITL in ghcr.io/certanix/ci-step-sitl@sha256:8edc99ccc17da044acb076678eb059bae6cb4be7ed51fcb7a69ec9c24f002e51",
+    "vehicle": {
+      "frame_type": "quadrotor",
+      "manifest_hash": "50782c4959120119f4a4e793c64d4fb3fbc496473c42bcd65558e17c706a132c",
+      "model": "ArduPilot SITL quad model (simulated body)",
+      "source": "ingested",
+      "vehicle_class": "aerial",
+      "vehicle_data": "illustrative_example"
+    }
+  },
+  "scenario_results": [
+    {
+      "anomalies": [],
+      "deterministic_hash": null,
+      "environments_executed": 1,
+      "metrics": {
+        "failsafe_t_s": 47.99,
+        "fault_magnitude": 30.0,
+        "fault_onset_after_go_s": 20.0,
+        "fault_rate": 30.0,
+        "flag_first_t_s": 47.29,
+        "nav_error_max_m": 19.19,
+        "repeat": 1.0,
+        "repeat_verdicts_agree": 1.0,
+        "touchdown_speed_ms": 0.499542,
+        "true_offset_final_m": 16.68
+      },
+      "name": "gps_degradation, transit, rate 30, magnitude 30, repeat 1; failsafe LAND; outcome landed",
+      "scenario_id": "flt-gps_degradation-transit-degradation_transit_d30_o20_w120-r1",
+      "seed": 1,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": null,
+      "environments_executed": 1,
+      "metrics": {
+        "failsafe_t_s": 48.009,
+        "fault_magnitude": 30.0,
+        "fault_onset_after_go_s": 20.0,
+        "fault_rate": 30.0,
+        "flag_first_t_s": 47.309,
+        "nav_error_max_m": 19.85,
+        "repeat": 2.0,
+        "repeat_verdicts_agree": 1.0,
+        "touchdown_speed_ms": 0.499255,
+        "true_offset_final_m": 17.29
+      },
+      "name": "gps_degradation, transit, rate 30, magnitude 30, repeat 2; failsafe LAND; outcome landed",
+      "scenario_id": "flt-gps_degradation-transit-degradation_transit_d30_o20_w120-r2",
+      "seed": 1,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": null,
+      "environments_executed": 1,
+      "metrics": {
+        "failsafe_t_s": 107.996,
+        "fault_magnitude": 30.0,
+        "fault_onset_after_go_s": 20.0,
+        "fault_rate": 90.0,
+        "flag_first_t_s": 107.298,
+        "nav_error_max_m": 20.34,
+        "repeat": 1.0,
+        "repeat_verdicts_agree": 1.0,
+        "touchdown_speed_ms": 0.502901,
+        "true_offset_final_m": 17.38
+      },
+      "name": "gps_degradation, transit, rate 90, magnitude 30, repeat 1; failsafe LAND; outcome landed",
+      "scenario_id": "flt-gps_degradation-transit-degradation_transit_d90_o20_w120-r1",
+      "seed": 1,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": null,
+      "environments_executed": 1,
+      "metrics": {
+        "failsafe_t_s": 108.005,
+        "fault_magnitude": 30.0,
+        "fault_onset_after_go_s": 20.0,
+        "fault_rate": 90.0,
+        "flag_first_t_s": 107.307,
+        "nav_error_max_m": 20.51,
+        "repeat": 2.0,
+        "repeat_verdicts_agree": 1.0,
+        "touchdown_speed_ms": 0.502452,
+        "true_offset_final_m": 17.74
+      },
+      "name": "gps_degradation, transit, rate 90, magnitude 30, repeat 2; failsafe LAND; outcome landed",
+      "scenario_id": "flt-gps_degradation-transit-degradation_transit_d90_o20_w120-r2",
+      "seed": 1,
+      "status": "passed"
+    }
+  ],
+  "schemaVersion": "1.15",
+  "shap_records": [],
+  "subject": {
+    "ai_policy_uri": null,
+    "device_manifest": "manufacturer-a-quadcopter",
+    "policy_hash": null,
+    "tenant": "manufacturer-a-fictional"
+  },
+  "signature": {
+    "algorithm": "ECDSA-P256",
+    "key_source": "yubihsm-hardware",
+    "signature_b64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZS52MC4zK2pzb24iLCJ2ZXJpZmljYXRpb25NYXRlcmlhbCI6eyJwdWJsaWNLZXkiOnsiaGludCI6IldFa0hkNFQ2WUdGdXFENkwvelhJc3BUaGRqR2tKRFhOSUJrdDBKMmZtdVU9In19LCJtZXNzYWdlU2lnbmF0dXJlIjp7Im1lc3NhZ2VEaWdlc3QiOnsiYWxnb3JpdGhtIjoiU0hBMl8yNTYiLCJkaWdlc3QiOiJkcTFJV09PaGVUQ1g3bjFVT01mcG1yaHZCRzVLYktqUVVSN05nZmpDalprPSJ9LCJzaWduYXR1cmUiOiJNRVVDSUcrVXllUXZ6V3RtRFByNjIxd1JJS2lPdkwvVVYyMWpvQ3pvMDRhSW8vQ2VBaUVBbGtTTjZicHFVZDlRSDhPbUJTNEpINmorbVpUNHZXbFgxSklucVk3eThOOD0ifX0=",
+    "signer_dn": null
+  }
+}

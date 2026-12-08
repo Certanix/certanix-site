@@ -1,0 +1,399 @@
+{
+  "@context": "https://schema.certanix.eu/v1/evidence-context.jsonld",
+  "@type": "EvidencePack",
+  "artefacts": [
+    {
+      "cid": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+      "type": "audio-replay-trace"
+    },
+    {
+      "cid": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+      "type": "parameter-coverage-map"
+    }
+  ],
+  "campaign": {
+    "adversarial_robustness_score": null,
+    "assurance_target": null,
+    "campaign_id": "audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose-2",
+    "dataset_diversity_score": null,
+    "dataset_diversity_uplift": null,
+    "environments_per_scenario": 1,
+    "explainability_coverage": null,
+    "purpose": {
+      "author": "Certanix",
+      "declared_at": "2026-11-24T13:17:11Z",
+      "statement": "Test of a keyword-spotting model (Arm DS-CNN Small) on Speech Commands clips under silence-stress conditions, to show how a voice-control model behaves when the input is quiet or near-silent."
+    },
+    "scenario_pass_rate": 0.375,
+    "scenarios_executed": 16,
+    "tail_probability_estimate": null,
+    "total_simulation_hours": 0.0044444444444444444
+  },
+  "compliance_mappings": {
+    "ai_act_annex_iv": {},
+    "annex_iv_clauses": [],
+    "do_178c": null,
+    "easa_l2_ml": {},
+    "frameworks_considered_not_related": [
+      {
+        "framework": "cra",
+        "reason": "The campaign tests a function of the classifier, not a cybersecurity property, and no SBOM or vulnerability scan is ingested."
+      },
+      {
+        "framework": "machinery-regulation",
+        "reason": "No machine is part of the system tested: the classifier is replayed on recorded audio."
+      }
+    ],
+    "regulation_clauses": [
+      {
+        "clause": "Annex IV 2(g)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-annex-iv-2g",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Annex IV, point 2(g)"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+            "type": "audio-replay-trace"
+          },
+          {
+            "content_id": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+            "type": "parameter-coverage-map"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "The provider's own validation plan; potentially discriminatory impacts; test reports signed by the provider's responsible persons (this pack is signed with Certanix's key).",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "The validation and testing procedure as run: the task, the pass criterion signed before the results, the test-set revision hashes, per-scenario verdicts, the pass rate and the replay trace."
+      },
+      {
+        "clause": "Annex IV 3",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-annex-iv-3",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Annex IV, point 3"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+            "type": "audio-replay-trace"
+          },
+          {
+            "content_id": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+            "type": "parameter-coverage-map"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "Accuracy for specific persons or groups (speakers, accents); foreseeable unintended outcomes; human oversight.",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "A measured level of accuracy under the tested conditions, and the failing cases."
+      },
+      {
+        "clause": "Art. 9(8)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-9-8",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 9(8)"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+            "type": "audio-replay-trace"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "The risk management system; whether the threshold is appropriate to the intended purpose; that testing took place before placing on the market.",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "Testing against a prior defined metric: the success definition is fixed in the signed provenance."
+      },
+      {
+        "clause": "Art. 10(1), (3)-(4)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-10",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 10(1), (3) and (4), as regards the testing data set"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+            "type": "parameter-coverage-map"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "Any assessment that the data set is relevant, representative, free of errors or complete; examination for bias (Art. 10(2)(f)); the training and validation data.",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "As regards the testing data set: its provenance (the dataset archives by sha256) and the selection of test scenarios recorded in the coverage map."
+      },
+      {
+        "clause": "Art. 15(1), 15(3)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-15-1-3",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 15(1) and (3)"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+            "type": "audio-replay-trace"
+          },
+          {
+            "content_id": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+            "type": "parameter-coverage-map"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "The level of accuracy declared in the instructions for use; consistency over the lifecycle.",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "A measured top-1 accuracy on the stated test set."
+      },
+      {
+        "clause": "Art. 15(4)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-15-4",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 15(4)"
+        },
+        "evidence_artifacts": [
+          {
+            "content_id": "sha256:3222aa0bba9bb13e9b7b9786e5f9eb3d6b26a7f1e1e4ec16e3d62b17949ba1ac",
+            "type": "audio-replay-trace"
+          },
+          {
+            "content_id": "sha256:2e70a8045ff30a1345e21fbc050895853326758b674ae797bfd7ef27d12eb6f6",
+            "type": "parameter-coverage-map"
+          }
+        ],
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "not_shown": "Technical redundancy or fail-safe plans; feedback loops; resilience outside the tested conditions.",
+        "relation": "relates-to",
+        "route": "Applies only if the system is high-risk under Art. 6(2) and Annex III; a keyword spotter is not one by itself. Whether it is, is the provider's classification.",
+        "source": null,
+        "why": "Resilience to inconsistencies in the environment, measured on the real-noise and silence-stress slices."
+      }
+    ]
+  },
+  "id": "evp:audio:audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose-2:2026-11-24T13:17:12Z",
+  "provenance": {
+    "component_versions": {
+      "numpy": "2.5.3",
+      "python": "3.12.13",
+      "tensorflow": "2.20.0"
+    },
+    "harness": {
+      "capabilities": [
+        "audio_replay"
+      ],
+      "harness_class": "replay-dataset-audio",
+      "pins_path": "tools/audio-pin.json",
+      "pins_sha256": "a29f3872e02e1a705417b307df1a26228e44441b6933c83877ba04ef14a5c5b5",
+      "provider": "tflite"
+    },
+    "platform_family": "macos-arm64",
+    "platform_version": "certanix-beta@88d37da9",
+    "policy": {
+      "deterministic_algorithms": false,
+      "inference_device": "cpu",
+      "num_threads": 1,
+      "policy_class": "classifier-learned-deterministic",
+      "repo": "https://github.com/Arm-Examples/ML-zoo",
+      "revision": "fec0bb5bcd486eb2839cdb7d437d466067402a6a",
+      "weights_sha256": "0d302f1f2c53c1344edcde850e28130c0877b60e1567db977292239a9391f59b"
+    },
+    "quantum_job_ids": [],
+    "ran_at": "2026-11-24T13:17:12Z",
+    "ran_on": null,
+    "task": {
+      "env_package": "speech_commands_v0.02",
+      "env_revision": "speech_commands_test_set_v0.02.tar.gz:sha256:cc2a00c1147c2254e9be3fa0f779d8c17421dc349b86366567a8edfa9acd51df speech_commands_v0.02.tar.gz:sha256:af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+      "success_definition": "the model's top-1 label (argmax over its 12 outputs, in Arm's labels.txt order) equals the clip's Speech Commands v0.02 label; _silence_ is an all-zero clip, Arm's own convention",
+      "task_id": "speech-commands-v0.02-12class"
+    }
+  },
+  "scenario_results": [
+    {
+      "anomalies": [],
+      "deterministic_hash": "2d32535d78f887fa9ceac361412deb70f95c4aac60b5e0f6246e26d5a83fae01",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c013",
+      "seed": 13,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "28cfbfcc150121653cdb8db1c8351bb2c34f2886af52d38da43524c875c7907e",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c034",
+      "seed": 34,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "f9143cc1fc932b254dc713dadf9274ad85e63bb7311e4b8b3e749c173db9039a",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c051",
+      "seed": 51,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "0c0524107b2feab14ce4e82c2ba69abf572567022699636bdc3dc329d05fe820",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c072",
+      "seed": 72,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "ac33491f9f45ecc26e088d65fdf05621cac4934b51bf2f70506209e463d0d2c1",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c007",
+      "seed": 7,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "79dfbb20b118ee3966f8545429f6e98a0521d16e85532eda9ba972c50bc5cb61",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c020",
+      "seed": 20,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "58e243461c9c1afb28e39bf3d42fe7facfc7f732cd87079cd9d6aee30b7da976",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c023",
+      "seed": 23,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "0e5929380ae54681e523c751bda52875b3f9cbc8d555be324a8daa0bd5d20688",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c035",
+      "seed": 35,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "b2a6bca472c5d52f5a76a28c7c2b993a5f6be675fa5690571484ec472f08d0b2",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c041",
+      "seed": 41,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "b060030d6567a802bee41116212f397ef8ba145134d203544b7cd4223def9f26",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c049",
+      "seed": 49,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "ed9435f694cfc6d061641f7d7b3314c6610be9e889f226ad069872c74ddbd8cd",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c053",
+      "seed": 53,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "ce407a9f4e488a0e0628be3a616d6835cb5bc203ec9d7f4a79a98e42197cf746",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c055",
+      "seed": 55,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "ec3aa7c1e558d0bd4e4282f9e11cfb450d505c72746fcedce95665c0fa56028a",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c001",
+      "seed": 1,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "bbf925b5f98e8d23890a223722ea6acb5388ef5f5a9112e429194fa63eea5afe",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c009",
+      "seed": 9,
+      "status": "passed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "a5ccf3ee9d50753be69edbe0706922da72756e68e812de07f2d6c3f65028c731",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c012",
+      "seed": 12,
+      "status": "failed"
+    },
+    {
+      "anomalies": [],
+      "deterministic_hash": "6b9f2cb572fe6d4ed77111354e7c221fb9109f43223cbd1c029b8bca8134da40",
+      "environments_executed": 1,
+      "metrics": {},
+      "name": null,
+      "scenario_id": "kws-speech-commands-v1-silence-stress-s0-c029",
+      "seed": 29,
+      "status": "failed"
+    }
+  ],
+  "schemaVersion": "1.16",
+  "shap_records": [],
+  "subject": {
+    "ai_policy_uri": "https://github.com/Arm-Examples/ML-zoo@fec0bb5bcd486eb2839cdb7d437d466067402a6a",
+    "device_manifest": "none",
+    "policy_hash": "sha256:0d302f1f2c53c1344edcde850e28130c0877b60e1567db977292239a9391f59b",
+    "tenant": "tenant-certanix-demo"
+  },
+  "signature": {
+    "algorithm": "ECDSA-P256",
+    "key_source": "yubihsm-hardware",
+    "signature_b64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZS52MC4zK2pzb24iLCJ2ZXJpZmljYXRpb25NYXRlcmlhbCI6eyJwdWJsaWNLZXkiOnsiaGludCI6IldFa0hkNFQ2WUdGdXFENkwvelhJc3BUaGRqR2tKRFhOSUJrdDBKMmZtdVU9In19LCJtZXNzYWdlU2lnbmF0dXJlIjp7Im1lc3NhZ2VEaWdlc3QiOnsiYWxnb3JpdGhtIjoiU0hBMl8yNTYiLCJkaWdlc3QiOiJ4OVcxS0ZJdVNEa25YenhtcWE5cGhiSEdVUEx6bjBkVHZOWGRPczBvaS93PSJ9LCJzaWduYXR1cmUiOiJNRVVDSVFEUFYwTVlTdlVqbnBkTlRIdGY5RlZiMlpHanhyMnNQRTB4czIyQXBNdlNkQUlnQkl5ZTZHS3lUNTJpZW83TGZXZzZ6Qk8waWFJRnVYcC9xZ3h6VGV6bExMVT0ifX0=",
+    "signer_dn": null
+  }
+}
