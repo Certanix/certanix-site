@@ -200,20 +200,22 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
     SAMPLE PACK: since 2026-10-24, the WP2 ALOHA robot-arm pack on schema 1.14 with its
     regulation clauses, signed on the YubiHSM by Axel on 2026-10-24. The earlier sample
     (schema 1.12, signed 2026-10-04) stays in verify/sample/ at its old URL. To change the
-    sample, add the file to verify/sample/ and change the data-sample-* attributes below.
+    sample, add the file to verify/sample/ and change the data-sample-* attributes below and
+    the same values written in the section (shown without JavaScript since 2026-12-08; the
+    script writes the same values again). tools/test_sample_slot.py holds the two equal.
     See verify/README.md.
   -->
-  <section id="sample" hidden
+  <section id="sample"
            data-sample-href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json"
            data-sample-sha256="9bd7843528fc4edb2e45a5ce817175123188cf22cd2820ee9445cdc0999b8364"
            data-sample-schema="1.14"
            data-sample-description="A learned robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run in MuJoCo simulation with a public model and no customer data: 8 selected scenarios, 5 passed and 3 failed, signed with the Certanix key above. It also lists the EU legal provisions those tests relate to and, for each one, what the pack does not show. It is a sample of the format, not a certification, and claims nothing about safety: see">
     <h2>A sample pack</h2>
-    <p><span id="sample-description"></span> <a href="https://schema.certanix.eu/references/regulation-clauses.html#about">About the regulation references</a>.</p>
-    <p><a id="sample-link" href="#" download>Download the sample pack</a> (pack schema <span id="sample-schema"></span>), then verify it above or on the command line:</p>
-<pre id="sample-command"></pre>
+    <p><span id="sample-description">A learned robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run in MuJoCo simulation with a public model and no customer data: 8 selected scenarios, 5 passed and 3 failed, signed with the Certanix key above. It also lists the EU legal provisions those tests relate to and, for each one, what the pack does not show. It is a sample of the format, not a certification, and claims nothing about safety: see</span> <a href="https://schema.certanix.eu/references/regulation-clauses.html#about">About the regulation references</a>.</p>
+    <p><a id="sample-link" href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json" download>Download the sample pack</a> (pack schema <span id="sample-schema">1.14</span>), then verify it above or on the command line:</p>
+<pre id="sample-command">certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json --key certanix-hsm.pub</pre>
     <span class="label">SHA-256 of the file</span>
-    <div class="mono" id="sample-sha256"></div>
+    <div class="mono" id="sample-sha256">9bd7843528fc4edb2e45a5ce817175123188cf22cd2820ee9445cdc0999b8364</div>
     <p class="small">The earlier sample, the same campaign on pack schema 1.12 without regulation references, is still at <a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8.evidence-pack.json" download>its original address</a> (SHA-256 5d605343ad74d6c64b5fca05ef7ff159be27260845d90ed190fdaf14c7d7d346).</p>
   </section>
 
