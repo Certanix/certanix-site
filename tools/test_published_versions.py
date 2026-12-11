@@ -43,11 +43,17 @@ NAMED = re.compile(r"certanix[-_ ]verify(?:==|[ -]|\s+v)?(\d+\.\d+\.\d+(?:\+\w+)
 BARE = re.compile(r"(?<![\w.])(0\.\d+\.\d+(?:\+\w+)?)(?![\w.]*\d)")
 BINARY = (".whl", ".wasm", ".zip", ".pub")
 NOT_SITE_WORDS = ("verify/runtime/pyodide/", "verify/sample/")
+# This file names unpublished versions on purpose: they are the cases below, each one the
+# kind of statement the rule refuses, and the docstring says they were never published. The
+# file is reachable on the site (Pages serves the whole repository) but it is a test, not a
+# page, so its own text is left out of the scan; every other file is read as before.
+THIS_FILE = Path(__file__).resolve().relative_to(SITE).as_posix()
 
 
 def site_files() -> list[str]:
     listed = subprocess.run(["git", "ls-files", "-z"], cwd=SITE, capture_output=True, check=True)
-    return [p for p in listed.stdout.decode().split("\0") if p and not p.endswith(BINARY)]
+    return [p for p in listed.stdout.decode().split("\0")
+            if p and not p.endswith(BINARY) and p != THIS_FILE]
 
 
 def unpublished(name: str, text: str) -> list[str]:
