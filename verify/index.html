@@ -39,9 +39,20 @@
         <span class="wordmark">CERTANI<span class="x">X</span></span>
       </a>
     </div>
+    <p class="entity">Certanix SA (in formation), Luxembourg</p>
     <h1 class="page-title">Verify an evidence pack</h1>
     <p class="lede">Check a Certanix evidence pack yourself, on your own machine, without contacting us. This page does it in your browser. The command line does it anywhere, including a machine with no network at all.</p>
+    <p class="small"><a href="#trust">What ships today, what exists beyond the verifier, and what is planned</a></p>
   </header>
+
+  <section id="shows">
+    <h2>What a signed pack can show</h2>
+    <ul class="plain">
+      <li><strong>Two releases, compared.</strong> A signed comparison names the two packs by the digest of their signed content and, scenario by scenario on the same battery, says which results were fixed, which broke and which stayed the same, with how many passed in each release. In the second sample below: 1 fixed, 1 broken, 6 unchanged (4 passed in both, 2 failed in both), 5 of 8 passed in each. It does not say why a result changed. Check it with <code>certanix-verify compare</code> on the two packs.</li>
+      <li><strong>A result it cannot support is refused.</strong> The gate rules ship inside the verifier, and a pack that claims what they do not allow, such as results for a vehicle type no registered harness can test, does not verify (exit code 9). Where the platform cannot test a vehicle class, it signs a refusal with no results instead of a pack with results.</li>
+      <li><strong>The dates that apply.</strong> The Cyber Resilience Act's reporting obligations from 11 September 2026, the rest of the Act from 11 December 2027 (Regulation (EU) 2024/2847, Art. 71(2)). The Product Liability Directive for products placed on the market after 9 December 2026 (Directive (EU) 2024/2853, Art. 2(1)). The Machinery Regulation from 20 January 2027 (Regulation (EU) 2023/1230, Art. 54, as corrected). The AI Act's high-risk requirements from 2 December 2027 for systems under Annex III and from 2 August 2028 for systems under Article 6(1) and Annex I (Regulation (EU) 2024/1689, Art. 113(c), as amended by Regulation (EU) 2026/1744).</li>
+    </ul>
+  </section>
 
   <section id="proves">
     <h2>What verification proves</h2>
@@ -65,6 +76,7 @@
     <h2>What it does not prove</h2>
     <ul class="plain">
       <li><strong>That the results are true, or that the system is safe.</strong> A signature shows who signed and that nothing changed since. It does not show that what was recorded is correct.</li>
+      <li><strong>What it does give you:</strong> a record that you check yourself, offline, against a key whose fingerprint you confirm: these are the bytes the holder of that key signed, unchanged, and they make no claim the verifier's rules deny.</li>
       <li><strong>That anyone has approved the system.</strong> An evidence pack is pre-certification evidence. Certanix does not certify, type-approve or authorise anything, and no verification result is a decision of a notified body or an authority.</li>
       <li><strong>Whose key it is, on its own.</strong> A signature checks against whatever key it is given. Confirm the key's fingerprint through a channel you already trust before you rely on a result.</li>
       <li><strong>When it was signed, or that it is the latest version.</strong> Verification does not establish a signing date or rule out a newer, superseding pack. A trusted timestamp, where a pack has one, is checked separately (<code>certanix-verify vault</code>).</li>
@@ -285,10 +297,54 @@ certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.jso
     <div class="mono">08fda28d56c2800cf01b4cb6e4daa40c90ec34d0a5a9a951fd3f923e886e6c9c</div>
   </section>
 
+  <section id="trust">
+    <h2>Who publishes this, and what ships</h2>
+    <p>Certanix SA is being formed in Luxembourg. It is not incorporated yet.</p>
+
+    <h3>Shipping</h3>
+    <ul class="plain">
+      <li>The verifier, <code>certanix-verify</code>, is open source under the <a href="licence/licence.html">BSD-3-Clause-Clear</a> licence and installed from PyPI; this page runs it in your browser.</li>
+      <li>No Certanix server, account or network is needed to check a pack. The command line runs on a machine with no network, and this page makes no connection once the verifier has loaded.</li>
+      <li>Signing moved to a hardware key on 4 September 2026. Packs signed before that date keep verifying against the previous key. History is signed forward, not re-signed, with one recorded exception: two sample files re-signed at the rotation.</li>
+      <li>Schemas are write-once: a published schema path never changes its bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>.</li>
+      <li>The signing root is a YubiHSM 2 in FIPS mode, <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5302">NIST CMVP certificate 5302</a>. Its public key and fingerprint are above.</li>
+    </ul>
+    <p><strong>Checking a pack needs nothing from Certanix.</strong></p>
+
+    <h3>What exists today</h3>
+    <ul class="facts">
+      <li>
+        <span class="t">A signed comparison between two releases</span>
+        <span class="d">Built, and signed for the sample on 8 November 2026: what changed between two releases, scenario by scenario, and what still holds. It covers only the scenarios both releases ran. Open the second sample on this page, or run <code>certanix-verify compare</code> on its two packs.</span>
+      </li>
+      <li>
+        <span class="t">A release step in the customer's own pipeline, with Certanix signing</span>
+        <span class="d">Built 16 to 18 October 2026, on a test key: at each release it runs the tests and writes an unsigned candidate pack and its comparison; Certanix signs; the next run verifies. Still lacking: production signing of pipeline candidates, which needs one schema addition, built and merged but not yet published, and a production queue for each customer. No example is public yet.</span>
+      </li>
+      <li>
+        <span class="t">Long-term custody with renewable timestamps</span>
+        <span class="d">Built 8 October 2026: write-once storage, RFC 3161 timestamps and a renewable evidence record (RFC 4998). Still lacking: a real timestamp authority. It has run against a test authority only, and qualified timestamps wait for a contract with a qualified EU trust service provider. The custody check is in the public verifier: <code>certanix-verify vault</code>.</span>
+      </li>
+      <li>
+        <span class="t">The report a manufacturer receives on day one and at the end of a pilot</span>
+        <span class="d">Built 15 October 2026, released 8 December 2026: on day one from the manufacturer's answers, at the end from the signed pack, with what moved between the two. Still lacking: its legal tables are Certanix's own reading of the law, not reviewed by a lawyer, and every report says so. No example report is public yet; the pack it is built from verifies with <code>certanix-verify</code>.</span>
+      </li>
+    </ul>
+
+    <h3>Roadmap</h3>
+    <ul class="plain">
+      <li>Qualified timestamps for long-term custody, from a qualified EU trust service provider.</li>
+      <li>Production signing in the customer's release pipeline, once a pack records where its bytes came from.</li>
+    </ul>
+
+    <h3>Patents</h3>
+    <p>Two European patent applications filed, 23 September 2026. Verification is free and open: the <a href="licence/patents.html">patent notice</a> covers it. Producing evidence on the platform is the commercial side.</p>
+  </section>
+
   <div class="registry bottom"></div>
 
   <footer>
-    <p>Certanix is in formation. This site is published by GovStrat SRL, Brussels, Belgium, on its behalf.</p>
+    <p>Until Certanix SA is incorporated, this site and the verifier are published by GovStrat SRL, Brussels.</p>
     <p>certanix-verify: <a href="licence/licence.html">BSD-3-Clause-Clear</a> &middot; <a href="licence/notice.html">NOTICE</a> &middot; <a href="licence/patents.html">PATENTS-NOTICE</a> &middot; <a href="licence/PATENTS-NOTICE.txt">PATENTS-NOTICE (plain text)</a>. The in-browser verifier runs Pyodide (Mozilla Public License 2.0) from this site. <a href="/">certanix.eu</a></p>
   </footer>
 

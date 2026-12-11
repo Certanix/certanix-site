@@ -137,6 +137,7 @@ header{padding-block:44px 0; position:relative}
   margin:34px 0 0; font-size:clamp(28px,6vw,42px); font-weight:800; color:var(--strong);
   line-height:1.12; letter-spacing:.005em;
 }
+.entity{margin:26px 0 0; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
 .lede{margin:18px 0 0; font-size:clamp(18px,3vw,21px); line-height:1.55; color:var(--strong); max-width:62ch}
 
 /* The light/dark switch, in the page corner. */
