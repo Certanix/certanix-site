@@ -33,10 +33,11 @@ import pytest
 
 SITE = Path(__file__).resolve().parents[1]
 # Each release is added as a prepared change, true only AFTER PUBLICATION: 0.22.0
-# (verify-pack-context S.5 step 7), 0.23.1 (held-releases R4). The commit is pushed only once
-# PyPI serves the version; before that the network check below fails, as it should.
+# (verify-pack-context S.5 step 7), 0.23.1 (held-releases R4), 1.0.0 (release 1.0, R5). The
+# commit is pushed only once PyPI serves the version; before that the network check below
+# fails, as it should.
 PUBLISHED = frozenset(
-    {"0.14.0", "0.15.0", "0.16.0", "0.16.1", "0.17.0", "0.17.2", "0.22.0", "0.23.1"}
+    {"0.14.0", "0.15.0", "0.16.0", "0.16.1", "0.17.0", "0.17.2", "0.22.0", "0.23.1", "1.0.0"}
 )
 
 NAMED = re.compile(r"certanix[-_ ]verify(?:==|[ -]|\s+v)?(\d+\.\d+\.\d+(?:\+\w+)?)(?![\w.]*\d)", re.I)

@@ -216,13 +216,9 @@ footer p{margin:0 0 7px; max-width:none}
         <span class="d">An open-source verifier checks the pack on your own machine, with no Certanix server, account or service involved. <a href="/verify/">Verify a pack yourself</a>, in your browser or on the command line. <a href="/try/">Try it in five minutes</a>.</span>
       </li>
       <li>
-        <span class="t">The signing root is hardware</span>
-        <span class="d">Evidence packs are signed by a YubiHSM 2 in FIPS mode, validated under NIST CMVP certificate 5302, with the device attestation chain verified through five links to the Yubico attestation root. Current signing key fingerprint, SHA-256 over the DER SPKI:</span>
-        <div class="mono">5849:0777:84FA:6061:6EA8:3E8B:FF35:C8B2:94E1:7631:A424:35CD:2019:2DD0:9D9F:9AE5</div>
-      </li>
-      <li>
-        <span class="t">Rotation signs forward, and history is never re-signed</span>
-        <span class="d">Artifacts signed before 4 September 2026 carry the superseded key and keep verifying against it. Re-signing an old record would re-date the estate and destroy the retention property that makes long-lived evidence worth holding. Published today: the current public key and its fingerprint, on the <a href="/verify/#key">verify page</a>. History has one recorded exception: two sample files re-signed at the rotation.</span>
+        <span class="t">The signature is hash-based, and the key is offline</span>
+        <span class="d">Evidence packs and the other signed documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. Each document names its key inside its signed bytes. Signing key fingerprint, SHA-256 over the DER SPKI, with the public key on the <a href="/verify/#key">verify page</a>:</span>
+        <div class="mono">{{R5:KEY_FINGERPRINT_GROUPED}}</div>
       </li>
       <li>
         <span class="t">Published schemas are immutable</span>

@@ -16,7 +16,7 @@ import { load, runCli } from "./engine.mjs";
 import { deltaSummaryRows } from "./delta-summary.mjs";
 
 const $ = (id) => document.getElementById(id);
-const HSM_KEY_NAME = "certanix-hsm.pub";
+const HSM_KEY_NAME = "certanix-signing-key.pub";
 
 const state = { pack: null, key: null, bundle: null };
 
@@ -179,10 +179,12 @@ function buildInvocation(hsmPem) {
 
   const bundle = $("byte-exact").open && state.bundle;
   if (bundle) {
-    const bundleName = safeName(state.bundle.name, "pack.bundle");
+    const bundleName = safeName(state.bundle.name, "pack.sig");
     files[`bundle/${bundleName}`] = state.bundle.bytes;
-    argv.push("--bundle", `{W}/bundle/${bundleName}`);
-    shown.push("--bundle", bundleName);
+    // From 1.0.0 bytes signed with SLH-DSA are verified only as a named type.
+    const type = $("type-input").value;
+    argv.push("--bundle", `{W}/bundle/${bundleName}`, "--type", type);
+    shown.push("--bundle", bundleName, "--type", type);
   } else if (isStandalone(state.pack.bytes)) {
     argv.push("--standalone");
     shown.push("--standalone");
@@ -230,7 +232,7 @@ async function verify() {
 async function describeKey(key) {
   const fp = await spkiSha256(key.bytes);
   const short = fp ? `${fp.slice(0, 4)}…${fp.slice(-4)}`.toUpperCase() : "";
-  if (key.kind === "hsm") return `Certanix hardware key ${short}`.trim();
+  if (key.kind === "hsm") return `Certanix signing key ${short}`.trim();
   return `Key file ${key.name} ${short}`.trim();
 }
 
@@ -838,8 +840,7 @@ async function start() {
   const rows = [
     ["certanix-verify", `${engine.versions.certanix_verify} (wheel SHA-256 ${verifierWheel.sha256})`],
     ["Python", `${engine.versions.python}, Pyodide ${engine.versions.pyodide}`],
-    ["cryptography", engine.versions.cryptography],
-    ["asn1crypto", engine.versions.asn1crypto],
+    ["Other packages", "none: the standard library only"],
   ];
   for (const [label, value] of rows) runtime.append(...termAndValue(label, value));
   runtime.hidden = false;
