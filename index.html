@@ -217,7 +217,7 @@ footer p{margin:0 0 7px; max-width:none}
       </li>
       <li>
         <span class="t">The signature is hash-based, and the key is offline</span>
-        <span class="d">Evidence packs and the other signed documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. Each document names its key inside its signed bytes. Signing key fingerprint, SHA-256 over the DER SPKI, with the public key on the <a href="/verify/#key">verify page</a>:</span>
+        <span class="d">Evidence packs and the other signed documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. Each document names its key inside its signed bytes. Signing key fingerprint, SHA-256 over the DER SPKI, with the public key on the <a href="/verify/#key">verify page</a>:</span>
         <div class="mono">{{R5:KEY_FINGERPRINT_GROUPED}}</div>
       </li>
       <li>

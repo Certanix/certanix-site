@@ -86,7 +86,7 @@
 
   <section id="key">
     <h2>The Certanix signing key</h2>
-    <p>Evidence packs and the other signed Certanix documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
+    <p>Evidence packs and the other signed Certanix documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
     <span class="label">Fingerprint (SHA-256, DER SPKI)</span>
     <div class="mono" id="fingerprint">{{R5:KEY_FINGERPRINT_GROUPED}}</div>
     <span class="label">Public key (PEM)</span>

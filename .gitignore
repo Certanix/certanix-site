@@ -8,3 +8,7 @@ dns-baseline.txt
 godaddy-zone-baseline.json
 RUNBOOK.md
 
+
+# Python bytecode, never published
+__pycache__/
+*.pyc
