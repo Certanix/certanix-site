@@ -33,6 +33,13 @@ The captions are Certanix's words about each sample, written for R5 and read by 
 the numbers in them are checked against the signed fields by hand before the fill.
 
     python3 tools/r5_fill.py fill.json
+
+The key slots alone can be filled first, from sitting 1's public files, before the samples and
+the wheel exist (ruler, 14 December 2026, sixth, item 4). The record must be a production
+record, and the key's fingerprint, set and OID must be the record's; only the KEY_ slots and
+``verify/keys/certanix-signing-key.pub`` are written, every other slot is left as it is:
+
+    python3 tools/r5_fill.py --key-only sitting-record.json signing-key.pub.pem
 """
 
 from __future__ import annotations
@@ -160,7 +167,49 @@ def fill(spec: dict) -> dict[str, str]:
     return values
 
 
+KEY_SLOTS = ("KEY_ALGORITHM", "KEY_PEM", "KEY_FINGERPRINT", "KEY_FINGERPRINT_GROUPED", "KEY_HINT")
+
+
+def key_values(pem: bytes, algorithm: str) -> dict[str, str]:
+    fingerprint = hashlib.sha256(pem_der(pem)).hexdigest()
+    return {
+        "KEY_ALGORITHM": algorithm,
+        "KEY_PEM": pem.decode().strip(),
+        "KEY_FINGERPRINT": fingerprint,
+        "KEY_FINGERPRINT_GROUPED": grouped(fingerprint),
+        "KEY_HINT": f"{fingerprint[:4].upper()}&hellip;{fingerprint[-4:].upper()}",
+    }
+
+
+def fill_key(record: dict, pem: bytes) -> dict[str, str]:
+    """The KEY_ slots and the key file only, from sitting 1's record and public key."""
+    if record.get("role") != "production key" or str(record.get("public_key", "")).startswith("TEST-"):
+        raise SystemExit(f"refusing: the sitting record is not a production record (role {record.get('role')!r})")
+    der = pem_der(pem)
+    fingerprint = hashlib.sha256(der).hexdigest()
+    if fingerprint != str(record.get("spki_sha256", "")).lower():
+        raise SystemExit(f"refusing: the key's fingerprint {fingerprint} is not the sitting record's {record.get('spki_sha256')}")
+    if SLH_DSA_OID_PREFIX not in der[:24]:
+        raise SystemExit("refusing: the key is not an SLH-DSA (FIPS 205) key")
+    oid_der = bytes([0x06, 0x09]) + bytes([0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, int(str(record["oid"]).split(".")[-1])])
+    if oid_der not in der[:24]:
+        raise SystemExit(f"refusing: the key's OID is not the record's {record.get('oid')}")
+    values = key_values(pem, str(record["parameter_set"]))
+    (SITE / "verify" / "keys").mkdir(exist_ok=True)
+    (SITE / "verify" / "keys" / KEY_NAME).write_bytes(pem)
+    for rel in SLOTTED:
+        path = SITE / rel
+        text = path.read_text("utf-8")
+        path.write_text(SLOT.sub(lambda m: values[m.group(1)] if m.group(1) in KEY_SLOTS else m.group(0), text), "utf-8")
+    return values
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[0] == "--key-only":
+        values = fill_key(json.loads(Path(argv[1]).read_text("utf-8")), Path(argv[2]).read_bytes())
+        print(f"filled the key slots: {values['KEY_ALGORITHM']}, fingerprint {values['KEY_FINGERPRINT']}; "
+              "the sample, wheel and parity slots are left for the full fill")
+        return 0
     if len(argv) != 1:
         print(__doc__)
         return 2

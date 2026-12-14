@@ -86,11 +86,14 @@
 
   <section id="key">
     <h2>The Certanix signing key</h2>
-    <p>Evidence packs and the other signed Certanix documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
+    <p>Evidence packs and the other signed Certanix documents are signed with SLH-DSA-SHA2-256s (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
     <span class="label">Fingerprint (SHA-256, DER SPKI)</span>
-    <div class="mono" id="fingerprint">{{R5:KEY_FINGERPRINT_GROUPED}}</div>
+    <div class="mono" id="fingerprint">50F5:F136:29B6:E772:CE07:EEAE:3AED:89A1:1777:06E9:4914:95CB:7E0F:DB62:8163:DD4C</div>
     <span class="label">Public key (PEM)</span>
-    <pre id="hsm-pem">{{R5:KEY_PEM}}</pre>
+    <pre id="hsm-pem">-----BEGIN PUBLIC KEY-----
+MFAwCwYJYIZIAWUDBAMYA0EAzL9pGqkc2pmtGcY7qOYQ2qY4q71hU+ZcUDB/7M4z
+OxJb5i/cLdBF9ciehcLi9gvkHBLXA3fYGBhl4LJv3IwIfg==
+-----END PUBLIC KEY-----</pre>
     <p class="small" id="fingerprint-check">Download: <a href="keys/certanix-signing-key.pub" download>certanix-signing-key.pub</a>.</p>
     <div class="callout">This page and the key above come from the same website. If this website were compromised, both could be replaced together. Compare the fingerprint with a copy you received another way (a document from us, printed material, a person you know) before you trust a result.</div>
     <p class="small">A document at schema 2.0 names the key it is signed with inside its signed bytes, and the verifier refuses any other key before it checks the signature. If a document names a different key, ask whoever sent it for that key and its fingerprint. Releases before 1.0.0 verified demonstration packs signed with ECDSA P-256; they remain on PyPI.</p>
@@ -116,7 +119,7 @@
 
       <fieldset id="key-choice" disabled>
         <legend>Verify against</legend>
-        <label class="choice"><input type="radio" name="key" value="hsm" checked> <span>The Certanix signing key above <span class="hint">{{R5:KEY_HINT}}</span></span></label>
+        <label class="choice"><input type="radio" name="key" value="hsm" checked> <span>The Certanix signing key above <span class="hint">50F5&hellip;DD4C</span></span></label>
         <label class="choice"><input type="radio" name="key" value="own"> <span>A public key file I have</span></label>
         <div class="subfile" id="own-key" hidden><input type="file" id="key-input" accept=".pub,.pem,text/plain"></div>
       </fieldset>
@@ -179,7 +182,7 @@ python3 -m pip install --no-index --find-links certanix-verify-wheels certanix-v
     <h3>Check the key</h3>
 <pre>curl -O https://certanix.eu/verify/keys/certanix-signing-key.pub
 openssl pkey -pubin -in certanix-signing-key.pub -outform DER | openssl dgst -sha256</pre>
-    <p class="small">The output must read <code>{{R5:KEY_FINGERPRINT}}</code>. OpenSSL reads an SLH-DSA key from version 3.5. Without it (Windows, for instance), the same value from Python, with the standard library:</p>
+    <p class="small">The output must read <code>50f5f13629b6e772ce07eeae3aed89a1177706e9491495cb7e0fdb628163dd4c</code>. OpenSSL reads an SLH-DSA key from version 3.5. Without it (Windows, for instance), the same value from Python, with the standard library:</p>
 <pre>python3 -c "import base64,hashlib,sys;b=b''.join(l for l in open(sys.argv[1],'rb').read().splitlines() if l and not l.startswith(b'-----'));print(hashlib.sha256(base64.b64decode(b)).hexdigest())" certanix-signing-key.pub</pre>
 
     <h3>Verify</h3>
@@ -232,7 +235,7 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
       <li>The verifier, <code>certanix-verify</code>, is open source under the <a href="licence/licence.html">BSD-3-Clause-Clear</a> licence and installed from PyPI; this page runs it in your browser.</li>
       <li>No Certanix server, account or network is needed to check a pack. The command line runs on a machine with no network, and this page makes no connection once the verifier has loaded.</li>
       <li>Schemas are write-once: a published schema path never changes its bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>.</li>
-      <li>Signatures are {{R5:KEY_ALGORITHM}} (FIPS 205), made on an offline signing host. Its public key and fingerprint are above.</li>
+      <li>Signatures are SLH-DSA-SHA2-256s (FIPS 205), made on an offline signing host. Its public key and fingerprint are above.</li>
     </ul>
     <p><strong>Checking a pack needs nothing from Certanix.</strong></p>
 

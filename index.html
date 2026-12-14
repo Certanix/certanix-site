@@ -217,8 +217,8 @@ footer p{margin:0 0 7px; max-width:none}
       </li>
       <li>
         <span class="t">The signature is hash-based, and the key is offline</span>
-        <span class="d">Evidence packs and the other signed documents are signed with {{R5:KEY_ALGORITHM}} (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. Each document names its key inside its signed bytes. Signing key fingerprint, SHA-256 over the DER SPKI, with the public key on the <a href="/verify/#key">verify page</a>:</span>
-        <div class="mono">{{R5:KEY_FINGERPRINT_GROUPED}}</div>
+        <span class="d">Evidence packs and the other signed documents are signed with SLH-DSA-SHA2-256s (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. Each document names its key inside its signed bytes. Signing key fingerprint, SHA-256 over the DER SPKI, with the public key on the <a href="/verify/#key">verify page</a>:</span>
+        <div class="mono">50F5:F136:29B6:E772:CE07:EEAE:3AED:89A1:1777:06E9:4914:95CB:7E0F:DB62:8163:DD4C</div>
       </li>
       <li>
         <span class="t">Published schemas are immutable</span>
