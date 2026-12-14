@@ -48,7 +48,7 @@
   <section id="shows">
     <h2>What a signed pack can show</h2>
     <ul class="plain">
-      <li><strong>Two releases, compared.</strong> A signed comparison names the two packs by the digest of their signed content and, scenario by scenario on the same battery, says which results were fixed, which broke and which stayed the same, with how many passed in each release. In the second sample below: 1 fixed, 1 broken, 6 unchanged (4 passed in both, 2 failed in both), 5 of 8 passed in each. It does not say why a result changed. Check it with <code>certanix-verify compare</code> on the two packs.</li>
+      <li><strong>Two releases, compared.</strong> A signed comparison names the two packs by the digest of their signed content and, scenario by scenario on the same battery, says which results were fixed, which broke and which stayed the same, with how many passed in each release. In the comparison sample below, <a href="#sample-5">the delta report, A against B</a>: 1 fixed, 1 broken, 6 unchanged (4 passed in both, 2 failed in both), 5 of 8 passed in each. It does not say why a result changed. Check it with <code>certanix-verify compare</code> on the two packs.</li>
       <li><strong>A result it cannot support is refused.</strong> The gate rules ship inside the verifier, and a pack that claims what they do not allow, such as results for a vehicle type no registered harness can test, does not verify (exit code 9). Where the platform cannot test a vehicle class, it signs a refusal with no results instead of a pack with results.</li>
       <li><strong>The dates that apply.</strong> The Cyber Resilience Act's reporting obligations from 11 September 2026, the rest of the Act from 11 December 2027 (Regulation (EU) 2024/2847, Art. 71(2)). The Product Liability Directive for products placed on the market after 9 December 2026 (Directive (EU) 2024/2853, Art. 2(1)). The Machinery Regulation from 20 January 2027 (Regulation (EU) 2023/1230, Art. 54, as corrected). The AI Act's high-risk requirements from 2 December 2027 for systems under Annex III and from 2 August 2028 for systems under Article 6(1) and Annex I (Regulation (EU) 2024/1689, Art. 113(c), as amended by Regulation (EU) 2026/1744).</li>
     </ul>
@@ -290,7 +290,7 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
     <ul class="plain">
       <li>The verifier, <code>certanix-verify</code>, is open source under the <a href="licence/licence.html">BSD-3-Clause-Clear</a> licence and installed from PyPI; this page runs it in your browser.</li>
       <li>No Certanix server, account or network is needed to check a pack. The command line runs on a machine with no network, and this page makes no connection once the verifier has loaded.</li>
-      <li>Schemas are write-once: a published schema path never changes its bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>.</li>
+      <li>Schemas are write-once: a schema path, once published, never serves other bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>. The v1 schemas left the site at release 1.0; every byte of them stays in the certanix-schemas repository, at the tags v1-published-2026-09-07 and v1-archive.</li>
       <li>Signatures are SLH-DSA-SHA2-256s (FIPS 205), made on an offline signing host. Its public key and fingerprint are above.</li>
     </ul>
     <p><strong>Checking a pack needs nothing from Certanix.</strong></p>
