@@ -1,4 +1,4 @@
 # certanix-verify, pinned by hash (certanix.eu/try). Install with:
 #   python -m pip install --require-hashes -r https://certanix.eu/try/requirements.txt
 # From 1.0.0 it needs the standard library only: this is the one line.
-certanix-verify==1.0.0 --hash=sha256:{{R5:WHEEL_SHA256}}
+certanix-verify==1.0.0 --hash=sha256:f5ec6882c51928b464cbd6679eb3ffec0a300b43bbd72e4b50534b080eb76b32

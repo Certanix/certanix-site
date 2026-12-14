@@ -14,6 +14,8 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
@@ -65,12 +67,16 @@ def test_every_sample_verifies_under_the_site_key_and_not_as_a_test_key():
     wheel = SITE / "verify" / "runtime" / "verifier" / "certanix_verify-1.0.0-py3-none-any.whl"
     code = ("import sys; sys.path.insert(0, sys.argv[1]); from certanix_verify.cli import main; "
             "sys.exit(main(sys.argv[2:]))")
+    # Extracted first: 1.0.0 reads descriptors.json as a file beside its code (not from a zip).
+    tree = tempfile.mkdtemp()
+    with zipfile.ZipFile(wheel) as archive:
+        archive.extractall(tree)
     for sample in sorted((SITE / "verify" / "sample").iterdir()):
         document = json.loads(sample.read_bytes())
         argv = ["verify", str(sample), "--key", str(KEY)]
         if "artifact_type" in document:
             argv.append("--standalone")
-        run = subprocess.run([sys.executable, "-I", "-c", code, str(wheel), *argv], capture_output=True, text=True)
+        run = subprocess.run([sys.executable, "-I", "-c", code, tree, *argv], capture_output=True, text=True)
         assert run.returncode == 0, (sample.name, run.stdout, run.stderr)
         assert run.stdout.startswith("VERIFIED ") and "WITH A TEST KEY" not in run.stdout, sample.name
 

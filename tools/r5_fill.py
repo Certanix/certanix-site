@@ -73,9 +73,18 @@ def grouped(fingerprint: str) -> str:
 
 
 def run_cli(wheel: Path, argv: list[str]) -> tuple[int, str]:
-    """The wheel's own CLI, from the wheel file (pure Python), with the standard library."""
+    """The wheel's own CLI, from the wheel's files (pure Python), with the standard library.
+
+    The wheel is extracted to a temporary directory first: certanix-verify 1.0.0 reads its
+    descriptors.json as a file beside the code, which a wheel on sys.path as a zip cannot give."""
+    import tempfile
+    import zipfile
+
     code = "import sys; sys.path.insert(0, sys.argv[1]); from certanix_verify.cli import main; sys.exit(main(sys.argv[2:]))"
-    run = subprocess.run([sys.executable, "-I", "-c", code, str(wheel), *argv], capture_output=True, text=True)
+    with tempfile.TemporaryDirectory() as tree:
+        with zipfile.ZipFile(wheel) as archive:
+            archive.extractall(tree)
+        run = subprocess.run([sys.executable, "-I", "-c", code, tree, *argv], capture_output=True, text=True)
     return run.returncode, run.stdout + run.stderr
 
 
@@ -143,6 +152,7 @@ def fill(spec: dict) -> dict[str, str]:
             digests[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     (SITE / "verify" / "keys").mkdir(exist_ok=True)
     (SITE / "verify" / "keys" / KEY_NAME).write_bytes(pem)
+    (SITE / "verify" / "sample").mkdir(exist_ok=True)
     for sample in spec["samples"]:
         shutil.copy(sample["file"], SITE / "verify" / "sample" / Path(sample["file"]).name)
     values = {

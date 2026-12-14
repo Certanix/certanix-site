@@ -103,12 +103,12 @@ OxJb5i/cLdBF9ciehcLi9gvkHBLXA3fYGBhl4LJv3IwIfg==
   <section id="browser">
     <h2>Verify in this browser</h2>
     <p>This runs <code>certanix-verify</code>, the same Python code as the command-line tool, inside your browser through <a href="https://pyodide.org/">Pyodide</a>. Nothing about verification is reimplemented in JavaScript.</p>
-    <p>The browser runs the same wheel as the command line, with the standard library only: no other package is loaded. On every public test case of certanix-verify 1.0.0 ({{R5:PARITY_CASES}} cases, each in JSON and in plain-text output, and again through <code>show</code> for the {{R5:PARITY_SHOW}} that <code>show</code> takes), the browser and the command line gave identical results: the same exit code and the same output, byte for byte.</p>
+    <p>The browser runs the same wheel as the command line, with the standard library only: no other package is loaded. On every public test case of certanix-verify 1.0.0 (57 cases, each in JSON and in plain-text output, and again through <code>show</code> for the 23 that <code>show</code> takes), the browser and the command line gave identical results: the same exit code and the same output, byte for byte.</p>
     <p>Once a pack has verified, the page also shows what it covers: the system tested, the task and its pass criterion, the results, when and where it ran, the linked artefacts and the regulation clauses its evidence relates to. It begins with a short summary the verifier writes from the signed fields and, when the pack carries one, the purpose its producer stated, shown as the producer's words with the verifier's own label, and kept apart from the verifier's summary. This is <code>certanix-verify show</code>, read only from the signed content and shown as plain text. A pack that does not verify shows its verdict and nothing from its contents.</p>
     <div class="callout"><strong>Your file never leaves this browser.</strong> It is read from your disk into this page's memory and verified there. Once the verifier has loaded, the page makes no network connection of any kind: its content security policy forbids it, and the page checks that the browser enforces this before it accepts a file.</div>
 
     <div class="tool" id="tool">
-      <p class="status" id="status" data-state="loading" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Loading the verifier (about {{R5:LOAD_MB}} MB, from this site, once)&hellip;</span></p>
+      <p class="status" id="status" data-state="loading" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Loading the verifier (about 14 MB, from this site, once)&hellip;</span></p>
 
       <label class="drop" id="drop" for="pack-input" aria-disabled="true">
         <span class="big">Choose an evidence pack, or drop it here</span>
@@ -224,7 +224,63 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
     the signed files; tools/test_r5_release.py holds every slot filled and every number read
     from the signed fields.
   -->
-{{R5:SAMPLES_HTML}}
+  <section id="sample"
+           data-sample-href="sample/drone-readiness-release-b-gnss-jamming.reissue-2.0.json"
+           data-sample-sha256="155908a9aa081e683ad5d610bc16a386686b2ad23b95cc7255ac9c382d98baec"
+           data-sample-schema="2.0"
+           data-sample-description="A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z. The pack states its own limits: its assurance target reads none: release evidence of SITL tests, not of any aircraft, the body is ArduPilot SITL quad model (simulated body), and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.">
+    <h2>A sample pack: a drone flight controller in simulation</h2>
+    <p><span id="sample-description">A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z. The pack states its own limits: its assurance target reads none: release evidence of SITL tests, not of any aircraft, the body is ArduPilot SITL quad model (simulated body), and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</span></p>
+    <p><a id="sample-link" href="sample/drone-readiness-release-b-gnss-jamming.reissue-2.0.json" download>Download the sample</a> (schema <span id="sample-schema">2.0</span>), then verify it above or on the command line:</p>
+<pre id="sample-command">certanix-verify verify drone-readiness-release-b-gnss-jamming.reissue-2.0.json --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono" id="sample-sha256">155908a9aa081e683ad5d610bc16a386686b2ad23b95cc7255ac9c382d98baec</div>
+  </section>
+
+  <section id="sample-2">
+    <h2>A voice-control model with a stated purpose</h2>
+    <p>A keyword-spotting model (Arm ML-Zoo DS-CNN Small, Apache-2.0) on clips from Speech Commands v0.02 (Warden 2018, CC BY 4.0) under silence-stress conditions: 16 scenarios, 6 passed and 10 failed. The pack declares the purpose at 2026-11-24T13:17:11Z and the run at 2026-11-24T13:17:12Z, as its producer stated them. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. The pack carries no audio and no model weights, only their digests. Open model and public dataset, not a customer system. The purpose, as the pack states it: Test of a keyword-spotting model (Arm DS-CNN Small) on Speech Commands clips under silence-stress conditions, to show how a voice-control model behaves when the input is quiet or near-silent. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify show audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.reissue-2.0.json --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">59075729c36d142bbfbdb0cb63dc67ceac7ef010cca97837e77f782eb5e42006</div>
+  </section>
+
+  <section id="sample-3">
+    <h2>Two releases compared: release A, the current release</h2>
+    <p>An open research policy for the ALOHA robot arm (ACT, from LeRobot), run in MuJoCo simulation on eight scenarios: release A is the current one, published March 2025, re-run under the same pins as release B. 8 scenarios, 5 passed and 3 failed. Open research model in simulation, not a customer system. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.reissue-2.0.json --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">2c2848ce1f2e92e1f8e7db84fa6285e3ac20207780ff952aefb32143c54b9456</div>
+  </section>
+
+  <section id="sample-4">
+    <h2>Two releases compared: release B, July 2024</h2>
+    <p>The same open research policy for the ALOHA robot arm (ACT, from LeRobot), an earlier release, July 2024, run in MuJoCo simulation on the same eight scenarios as release A. 8 scenarios, 5 passed and 3 failed. Open research model in simulation, not a customer system. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.reissue-2.0.json --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">ecd27986f1ffbfd09acfb94dddebfd9868d8b944ee47449b791050f46ff2f141</div>
+  </section>
+
+  <section id="sample-5">
+    <h2>Two releases compared: the delta report, A against B</h2>
+    <p>The comparison of the two signed packs above, release A as the baseline and release B as the candidate, on the same eight scenarios. Each fails 3 of 8; c034 fixed, c020 broken, six unchanged. It names each pack by the SHA-256 of its canonical signed bytes. Built and signed on 14 December 2026 with the SLH-DSA key above, from the two packs as signed that day. Open research model in simulation, not a customer system.</p>
+    <p><a href="sample/arm-compare-release-a-v3-vs-release-b-v3.reissue-2.0.delta-report.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.reissue-2.0.delta-report.json --standalone --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">e8fe421e1d7405a21d0e1b55b9e59d41d0c80df737f56ea5fe6c70ca95d833ae</div>
+  </section>
+
+  <section id="sample-6">
+    <h2>A technical file for an authorised representative</h2>
+    <p>A Liability Defence File with the profile ar-technical-file 1.0: the technical documentation an EU authorised representative keeps for a manufacturer established outside the EU. It covers release-b of the fictional manufacturer's quadcopter (manufacturer-a-quadcopter) and is built from the drone pack above alone: it names that pack by the SHA-256 of its canonical signed bytes and discloses 52 of its fields, with nothing redacted. The placed-on-market date, 2027-06-01, is declared by the manufacturer and is not checked by Certanix. Signed on 14 December 2026 with the SLH-DSA key above. As the file states, it is evidence: not advice on the law, not a certificate, and no outcome is implied by it. A fictional manufacturer and a simulated flight controller, not a customer file.</p>
+    <p><a href="sample/manufacturer-a-quadcopter-release-b.ar-technical-file.ldf.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify manufacturer-a-quadcopter-release-b.ar-technical-file.ldf.json --standalone --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">464249bbfe3d6caae6f7c18a5b2a0fd2a53dfe320c083e3b4ab46f56dd0607eb</div>
+  </section>
 
   <section id="trust">
     <h2>Who publishes this, and what ships</h2>
