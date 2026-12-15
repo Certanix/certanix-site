@@ -54,9 +54,8 @@ async function boot() {
     stdout: () => {},
     stderr: () => {},
   });
-  // cryptography and its dependencies, from the vendored lock; Pyodide checks each wheel
-  // against the lock's sha256.
-  await pyodide.loadPackage(["cryptography"], { messageCallback: () => {} });
+  // From certanix-verify 1.0.0 the verifier needs the standard library only: no package is
+  // loaded from the Pyodide lock. (The vault command needs an extra and is not run here.)
 
   const site = pyodide.runPython("import site; site.getsitepackages()[0]");
   for (const wheel of bundle.wheels) {
@@ -76,16 +75,11 @@ async function boot() {
     .runPython(
       `
 import json, sys
-import certanix_verify, certanix_verify.cli, certanix_verify._vault
-import cryptography, asn1crypto
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa
-from cryptography import x509
+import certanix_verify, certanix_verify.cli, certanix_verify._core, certanix_verify.slh_dsa
+import certanix_verify._summary, certanix_verify._compare, certanix_verify._descriptors
 json.dumps({
   "certanix_verify": certanix_verify.__version__,
   "python": sys.version.split()[0],
-  "cryptography": cryptography.__version__,
-  "asn1crypto": asn1crypto.__version__,
 })
 `,
     )

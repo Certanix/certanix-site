@@ -1,15 +1,10 @@
 {
-  "certanix_verify_version": "0.23.1",
+  "certanix_verify_version": "1.0.0",
   "wheels": [
     {
-      "file": "certanix_verify-0.23.1-py3-none-any.whl",
-      "sha256": "38a969e549539e6ac9fc9d6db823eef4f5a31e76b34097ffe7bd3c536ffc9514",
-      "integrity": "sha256-OKlp5UlTnmrJ/J1tuCPu9PWjHnazQJf/5708U2/8lRQ="
-    },
-    {
-      "file": "asn1crypto-1.5.1-py2.py3-none-any.whl",
-      "sha256": "db4e40728b728508912cbb3d44f19ce188f218e9eba635821bb4b68564f8fd67",
-      "integrity": "sha256-205AcotyhQiRLLs9RPGc4YjyGOnrpjWCG7S2hWT4/Wc="
+      "file": "certanix_verify-1.0.0-py3-none-any.whl",
+      "sha256": "f5ec6882c51928b464cbd6679eb3ffec0a300b43bbd72e4b50534b080eb76b32",
+      "integrity": "sha256-9exogsUZKLRky9ZnnrP/7AowC0O71y5LUFNLCA63azI="
     }
   ]
 }

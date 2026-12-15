@@ -48,7 +48,7 @@
   <section id="shows">
     <h2>What a signed pack can show</h2>
     <ul class="plain">
-      <li><strong>Two releases, compared.</strong> A signed comparison names the two packs by the digest of their signed content and, scenario by scenario on the same battery, says which results were fixed, which broke and which stayed the same, with how many passed in each release. In the second sample below: 1 fixed, 1 broken, 6 unchanged (4 passed in both, 2 failed in both), 5 of 8 passed in each. It does not say why a result changed. Check it with <code>certanix-verify compare</code> on the two packs.</li>
+      <li><strong>Two releases, compared.</strong> A signed comparison names the two packs by the digest of their signed content and, scenario by scenario on the same battery, says which results were fixed, which broke and which stayed the same, with how many passed in each release. In the comparison sample below, <a href="#sample-5">the delta report, A against B</a>: 1 fixed, 1 broken, 6 unchanged (4 passed in both, 2 failed in both), 5 of 8 passed in each. It does not say why a result changed. Check it with <code>certanix-verify compare</code> on the two packs.</li>
       <li><strong>A result it cannot support is refused.</strong> The gate rules ship inside the verifier, and a pack that claims what they do not allow, such as results for a vehicle type no registered harness can test, does not verify (exit code 9). Where the platform cannot test a vehicle class, it signs a refusal with no results instead of a pack with results.</li>
       <li><strong>The dates that apply.</strong> The Cyber Resilience Act's reporting obligations from 11 September 2026, the rest of the Act from 11 December 2027 (Regulation (EU) 2024/2847, Art. 71(2)). The Product Liability Directive for products placed on the market after 9 December 2026 (Directive (EU) 2024/2853, Art. 2(1)). The Machinery Regulation from 20 January 2027 (Regulation (EU) 2023/1230, Art. 54, as corrected). The AI Act's high-risk requirements from 2 December 2027 for systems under Annex III and from 2 August 2028 for systems under Article 6(1) and Annex I (Regulation (EU) 2024/1689, Art. 113(c), as amended by Regulation (EU) 2026/1744).</li>
     </ul>
@@ -63,7 +63,7 @@
       </li>
       <li>
         <span class="t">It was signed by the holder of that key</span>
-        <span class="d">Only the private key that matches the public key can produce a signature that checks. When the public key is the Certanix key below, and you have confirmed its fingerprint, the pack was signed by Certanix's hardware-held signing key.</span>
+        <span class="d">Only the private key that matches the public key can produce a signature that checks. When the public key is the Certanix key below, and you have confirmed its fingerprint, the pack was signed with Certanix's signing key.</span>
       </li>
       <li>
         <span class="t">It is well formed, and claims nothing the verifier's rules deny</span>
@@ -86,30 +86,29 @@
 
   <section id="key">
     <h2>The Certanix signing key</h2>
-    <p>Evidence packs are signed by a key generated in, and held by, a YubiHSM 2 hardware security module in FIPS mode. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
+    <p>Evidence packs and the other signed Certanix documents are signed with SLH-DSA-SHA2-256s (FIPS 205), a hash-based signature standard, by a key generated and held on an offline signing host. The signing key is held in software, encrypted, on a dedicated offline computer. It has never been on a networked machine. It is not in a hardware security module. This is its public key, and the SHA-256 fingerprint of its DER-encoded SubjectPublicKeyInfo:</p>
     <span class="label">Fingerprint (SHA-256, DER SPKI)</span>
-    <div class="mono" id="fingerprint">5849:0777:84FA:6061:6EA8:3E8B:FF35:C8B2:94E1:7631:A424:35CD:2019:2DD0:9D9F:9AE5</div>
+    <div class="mono" id="fingerprint">50F5:F136:29B6:E772:CE07:EEAE:3AED:89A1:1777:06E9:4914:95CB:7E0F:DB62:8163:DD4C</div>
     <span class="label">Public key (PEM)</span>
     <pre id="hsm-pem">-----BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEx09YPKh2p2eWTQGQDPxCJv1gO1ua
-E839xBqZZ4gFulq1a2iCpfx6ygb1yCKxkMJgIBHXNeM7Ahz0QMfG4Ps/ew==
+MFAwCwYJYIZIAWUDBAMYA0EAzL9pGqkc2pmtGcY7qOYQ2qY4q71hU+ZcUDB/7M4z
+OxJb5i/cLdBF9ciehcLi9gvkHBLXA3fYGBhl4LJv3IwIfg==
 -----END PUBLIC KEY-----</pre>
-    <p class="small" id="fingerprint-check">Download: <a href="keys/certanix-hsm.pub" download>certanix-hsm.pub</a>.</p>
+    <p class="small" id="fingerprint-check">Download: <a href="keys/certanix-signing-key.pub" download>certanix-signing-key.pub</a>.</p>
     <div class="callout">This page and the key above come from the same website. If this website were compromised, both could be replaced together. Compare the fingerprint with a copy you received another way (a document from us, printed material, a person you know) before you trust a result.</div>
-    <p class="small">Packs signed before 4 September 2026 were signed with the previous key and keep verifying against it. If a pack names a different key, ask whoever sent it for that key and its fingerprint.</p>
-    <p class="small">The schemas and vocabulary that packs reference are published at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>. Verification never fetches them: the verifier carries its own copy, and a pack verifies with no network.</p>
-    <p class="small">The published pack schemas up to 1.14 describe the signature as ECDSA-P384. That text is wrong: the verifier enforces ECDSA P-256, and so does this page. <a href="https://schema.certanix.eu/notes/signature-curve.html">About the signature curve</a>.</p>
+    <p class="small">A document at schema 2.0 names the key it is signed with inside its signed bytes, and the verifier refuses any other key before it checks the signature. If a document names a different key, ask whoever sent it for that key and its fingerprint. Releases before 1.0.0 verified demonstration packs signed with ECDSA P-256; they remain on PyPI.</p>
+    <p class="small">The schemas and vocabulary that documents reference are published at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>. Verification never fetches them: the verifier carries its own copy, and a document verifies with no network.</p>
   </section>
 
   <section id="browser">
     <h2>Verify in this browser</h2>
     <p>This runs <code>certanix-verify</code>, the same Python code as the command-line tool, inside your browser through <a href="https://pyodide.org/">Pyodide</a>. Nothing about verification is reimplemented in JavaScript.</p>
-    <p>One dependency differs. The browser uses <code>cryptography</code> 47.0.0, the build Pyodide provides; the command-line tool pins <code>cryptography</code> 48.0.1. On every public test case of certanix-verify 0.23.1 (89 cases, each in JSON and in plain-text output, and again through <code>show</code> for the 73 that are packs, byte-exact files or standalone artifacts), the browser and the command line gave identical results: the same exit code and the same output, byte for byte.</p>
+    <p>The browser runs the same wheel as the command line, with the standard library only: no other package is loaded. On every public test case of certanix-verify 1.0.0 (57 cases, each in JSON and in plain-text output, and again through <code>show</code> for the 23 that <code>show</code> takes), the browser and the command line gave identical results: the same exit code and the same output, byte for byte.</p>
     <p>Once a pack has verified, the page also shows what it covers: the system tested, the task and its pass criterion, the results, when and where it ran, the linked artefacts and the regulation clauses its evidence relates to. It begins with a short summary the verifier writes from the signed fields and, when the pack carries one, the purpose its producer stated, shown as the producer's words with the verifier's own label, and kept apart from the verifier's summary. This is <code>certanix-verify show</code>, read only from the signed content and shown as plain text. A pack that does not verify shows its verdict and nothing from its contents.</p>
     <div class="callout"><strong>Your file never leaves this browser.</strong> It is read from your disk into this page's memory and verified there. Once the verifier has loaded, the page makes no network connection of any kind: its content security policy forbids it, and the page checks that the browser enforces this before it accepts a file.</div>
 
     <div class="tool" id="tool">
-      <p class="status" id="status" data-state="loading" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Loading the verifier (about 15 MB, from this site, once)&hellip;</span></p>
+      <p class="status" id="status" data-state="loading" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Loading the verifier (about 14 MB, from this site, once)&hellip;</span></p>
 
       <label class="drop" id="drop" for="pack-input" aria-disabled="true">
         <span class="big">Choose an evidence pack, or drop it here</span>
@@ -120,15 +119,26 @@ E839xBqZZ4gFulq1a2iCpfx6ygb1yCKxkMJgIBHXNeM7Ahz0QMfG4Ps/ew==
 
       <fieldset id="key-choice" disabled>
         <legend>Verify against</legend>
-        <label class="choice"><input type="radio" name="key" value="hsm" checked> <span>The Certanix signing key above <span class="hint">5849&hellip;9AE5</span></span></label>
+        <label class="choice"><input type="radio" name="key" value="hsm" checked> <span>The Certanix signing key above <span class="hint">50F5&hellip;DD4C</span></span></label>
         <label class="choice"><input type="radio" name="key" value="own"> <span>A public key file I have</span></label>
         <div class="subfile" id="own-key" hidden><input type="file" id="key-input" accept=".pub,.pem,text/plain"></div>
       </fieldset>
 
       <details id="byte-exact">
-        <summary>Byte-exact mode: canonical bytes and a detached bundle</summary>
-        <p class="small">For an archived artifact whose exact bytes are the claim. Nothing is recomputed, so any byte change fails, including a reformatting that the default mode accepts.</p>
-        <div class="subfile"><input type="file" id="bundle-input" aria-label="Detached signature bundle"></div>
+        <summary>Byte-exact mode: canonical bytes and a detached signature</summary>
+        <p class="small">For an archived artifact whose exact bytes are the claim. Nothing is recomputed, so any byte change fails, including a reformatting that the default mode accepts. The bytes are verified only as the type you name: a pack, a refusal record, or a standalone document's type.</p>
+        <div class="subfile"><input type="file" id="bundle-input" aria-label="Detached signature"></div>
+        <label class="subfile">Type <select id="type-input" aria-label="The type the bytes are verified as">
+          <option value="EvidencePack">EvidencePack</option>
+          <option value="RefusalRecord">RefusalRecord</option>
+          <option value="delta-report">delta-report</option>
+          <option value="delta-refusal">delta-refusal</option>
+          <option value="ldf">ldf</option>
+          <option value="attestation">attestation</option>
+          <option value="bom-record">bom-record</option>
+          <option value="submission-record">submission-record</option>
+          <option value="self-evidence">self-evidence</option>
+        </select></label>
       </details>
 
       <button type="button" id="verify" disabled>Verify</button>
@@ -161,7 +171,7 @@ E839xBqZZ4gFulq1a2iCpfx6ygb1yCKxkMJgIBHXNeM7Ahz0QMfG4Ps/ew==
   <section id="cli">
     <h2>Verify on the command line</h2>
     <h3>Install</h3>
-    <p>Python 3.10 or later. The tool needs the standard library and two pinned packages, and nothing else.</p>
+    <p>Python 3.10 or later. The tool needs the standard library only. The <code>vault</code> command, which checks trusted timestamp records, needs the extra: <code>python3 -m pip install "certanix-verify[vault]"</code>.</p>
 <pre>python3 -m pip install certanix-verify</pre>
     <p class="small">For a machine with no network: download on a connected machine, carry the files across, install from them.</p>
 <pre><span class="c"># connected machine</span>
@@ -170,17 +180,17 @@ python3 -m pip download certanix-verify -d certanix-verify-wheels
 python3 -m pip install --no-index --find-links certanix-verify-wheels certanix-verify</pre>
 
     <h3>Check the key</h3>
-<pre>curl -O https://certanix.eu/verify/keys/certanix-hsm.pub
-openssl pkey -pubin -in certanix-hsm.pub -outform DER | openssl dgst -sha256</pre>
-    <p class="small">The output must read <code>5849077784fa60616ea83e8bff35c8b294e17631a42435cd20192dd09d9f9ae5</code>. Without openssl (Windows, for instance), the same value from Python:</p>
-<pre>python3 -c "import hashlib,sys;from cryptography.hazmat.primitives import serialization as s;k=s.load_pem_public_key(open(sys.argv[1],'rb').read());print(hashlib.sha256(k.public_bytes(s.Encoding.DER,s.PublicFormat.SubjectPublicKeyInfo)).hexdigest())" certanix-hsm.pub</pre>
+<pre>curl -O https://certanix.eu/verify/keys/certanix-signing-key.pub
+openssl pkey -pubin -in certanix-signing-key.pub -outform DER | openssl dgst -sha256</pre>
+    <p class="small">The output must read <code>50f5f13629b6e772ce07eeae3aed89a1177706e9491495cb7e0fdb628163dd4c</code>. OpenSSL reads an SLH-DSA key from version 3.5. Without it (Windows, for instance), the same value from Python, with the standard library:</p>
+<pre>python3 -c "import base64,hashlib,sys;b=b''.join(l for l in open(sys.argv[1],'rb').read().splitlines() if l and not l.startswith(b'-----'));print(hashlib.sha256(base64.b64decode(b)).hexdigest())" certanix-signing-key.pub</pre>
 
     <h3>Verify</h3>
-<pre>certanix-verify verify evidence-pack.json --key certanix-hsm.pub
+<pre>certanix-verify verify evidence-pack.json --key certanix-signing-key.pub
 echo $?   <span class="c"># 0 = verified; any other value is the reason it did not</span></pre>
     <p class="small">Add <code>--json</code> for one machine-readable object. <code>certanix-verify --help</code> lists the other modes.</p>
     <p>To see what a pack covers once it has verified (the same summary this page shows):</p>
-<pre>certanix-verify show evidence-pack.json --key certanix-hsm.pub</pre>
+<pre>certanix-verify show evidence-pack.json --key certanix-signing-key.pub</pre>
     <p class="small">The exit code is the verification result, as for <code>verify</code>. The clauses listed are what the evidence relates to: a pack is evidence, not a conformity assessment.</p>
 
     <h3>Licence</h3>
@@ -192,7 +202,7 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
       <thead><tr><th>Code</th><th>Class</th><th>Meaning</th></tr></thead>
       <tbody>
         <tr><td>0</td><td>OK</td><td>Signature valid over the canonical bytes; schema valid; no gate violation.</td></tr>
-        <tr><td>1</td><td>USAGE</td><td>Could not start: unreadable file, missing or unreadable key, a key that is not ECDSA P-256, bad invocation. Says nothing about the pack.</td></tr>
+        <tr><td>1</td><td>USAGE</td><td>Could not start: unreadable file, missing or unreadable key, a key that is not SLH-DSA, a document of the ECDSA P-256 generation, bad invocation. Says nothing about the pack.</td></tr>
         <tr><td>2</td><td>MALFORMED_INPUT</td><td>Not readable as a JSON object (for example, truncated), or carries a repeated key or a NaN or Infinity constant, so it has no single meaning.</td></tr>
         <tr><td>3</td><td>SCHEMA_INVALID</td><td>Readable, but does not match the schema. The signature was not reached.</td></tr>
         <tr><td>4</td><td>UNSUPPORTED_SCHEMA_VERSION</td><td>A schema version or artifact type this verifier does not know. Refused rather than guessed.</td></tr>
@@ -209,92 +219,67 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
   </section>
 
   <!--
-    SAMPLE PACK: since 2026-10-24, the WP2 ALOHA robot-arm pack on schema 1.14 with its
-    regulation clauses, signed on the YubiHSM by Axel on 2026-10-24. The earlier sample
-    (schema 1.12, signed 2026-10-04) stays in verify/sample/ at its old URL. To change the
-    sample, add the file to verify/sample/ and change the data-sample-* attributes below and
-    the same values written in the section (shown without JavaScript since 2026-12-08; the
-    script writes the same values again). tools/test_sample_slot.py holds the two equal.
-    See verify/README.md.
+    THE SAMPLES (release 1.0, plan M.2 R5): the new samples only, built from the 2.0 builders
+    and signed on the offline host by the sitting tool (R4). Written by tools/r5_fill.py from
+    the signed files; tools/test_r5_release.py holds every slot filled and every number read
+    from the signed fields.
   -->
   <section id="sample"
-           data-sample-href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json"
-           data-sample-sha256="9bd7843528fc4edb2e45a5ce817175123188cf22cd2820ee9445cdc0999b8364"
-           data-sample-schema="1.14"
-           data-sample-description="A learned robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run in MuJoCo simulation with a public model and no customer data: 8 selected scenarios, 5 passed and 3 failed, signed with the Certanix key above. It also lists the EU legal provisions those tests relate to and, for each one, what the pack does not show. It is a sample of the format, not a certification, and claims nothing about safety: see">
-    <h2>A sample pack</h2>
-    <p><span id="sample-description">A learned robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run in MuJoCo simulation with a public model and no customer data: 8 selected scenarios, 5 passed and 3 failed, signed with the Certanix key above. It also lists the EU legal provisions those tests relate to and, for each one, what the pack does not show. It is a sample of the format, not a certification, and claims nothing about safety: see</span> <a href="https://schema.certanix.eu/references/regulation-clauses.html#about">About the regulation references</a>.</p>
-    <p><a id="sample-link" href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json" download>Download the sample pack</a> (pack schema <span id="sample-schema">1.14</span>), then verify it above or on the command line:</p>
-<pre id="sample-command">certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped.evidence-pack.json --key certanix-hsm.pub</pre>
+           data-sample-href="sample/drone-readiness-release-b-gnss-jamming.reissue-2.0.json"
+           data-sample-sha256="155908a9aa081e683ad5d610bc16a386686b2ad23b95cc7255ac9c382d98baec"
+           data-sample-schema="2.0"
+           data-sample-description="A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z. The pack states its own limits: its assurance target reads none: release evidence of SITL tests, not of any aircraft, the body is ArduPilot SITL quad model (simulated body), and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.">
+    <h2>A sample pack: a drone flight controller in simulation</h2>
+    <p><span id="sample-description">A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z. The pack states its own limits: its assurance target reads none: release evidence of SITL tests, not of any aircraft, the body is ArduPilot SITL quad model (simulated body), and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</span></p>
+    <p><a id="sample-link" href="sample/drone-readiness-release-b-gnss-jamming.reissue-2.0.json" download>Download the sample</a> (schema <span id="sample-schema">2.0</span>), then verify it above or on the command line:</p>
+<pre id="sample-command">certanix-verify verify drone-readiness-release-b-gnss-jamming.reissue-2.0.json --key certanix-signing-key.pub</pre>
     <span class="label">SHA-256 of the file</span>
-    <div class="mono" id="sample-sha256">9bd7843528fc4edb2e45a5ce817175123188cf22cd2820ee9445cdc0999b8364</div>
-    <p class="small">The earlier sample, the same campaign on pack schema 1.12 without regulation references, is still at <a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8.evidence-pack.json" download>its original address</a> (SHA-256 5d605343ad74d6c64b5fca05ef7ff159be27260845d90ed190fdaf14c7d7d346).</p>
+    <div class="mono" id="sample-sha256">155908a9aa081e683ad5d610bc16a386686b2ad23b95cc7255ac9c382d98baec</div>
   </section>
 
-  <!--
-    SECOND SAMPLE (public-demo plan WP2, C.20 to C.22): two releases of one open policy and
-    the signed delta report between them, signed on the YubiHSM by Axel on 2026-11-08. The
-    caption's numbers are read from the delta's signed fields (tools/test_sample_compare.py).
-  -->
-  <section id="sample-compare">
-    <h2>A second sample: two releases compared</h2>
-    <p>Two releases of an open research policy for the ALOHA robot arm (ACT, from LeRobot), run in MuJoCo simulation on the same eight scenarios: an earlier release of the same open policy, July 2024, against the current one, published March 2025. Release A is the current one, re-run under the same pins as release B. Each fails 3 of 8; c034 fixed, c020 broken, six unchanged. Open research model in simulation, not a customer system.</p>
-    <p>Download the three files, then verify each above or on the command line:</p>
-    <ul>
-      <li><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.evidence-pack.json" download>Release A, the current release</a> (pack schema 1.14), SHA-256 <span class="mono">b07174dd7df7adc39c5b67d5af6db5d55761e950be3bf4ec1e650b719b855828</span></li>
-      <li><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.evidence-pack.json" download>Release B, July 2024</a> (pack schema 1.14), SHA-256 <span class="mono">3d2fcb750606ab5cf0d0ee7d6b45981d1bad6fca1954a8fee92cd4c91fdc4490</span></li>
-      <li><a href="sample/arm-compare-release-a-v3-vs-release-b-v3.delta-report.json" download>The delta report, A against B</a> (delta schema 1.0), SHA-256 <span class="mono">13d34bae0fa80f1b91509f269a8a44178f77e0d26dde23b342d8775e67bff6b2</span></li>
-    </ul>
-<pre>certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.evidence-pack.json --key certanix-hsm.pub
-certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.evidence-pack.json --key certanix-hsm.pub
-certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.json --standalone --key certanix-hsm.pub</pre>
+  <section id="sample-2">
+    <h2>A voice-control model with a stated purpose</h2>
+    <p>A keyword-spotting model (Arm ML-Zoo DS-CNN Small, Apache-2.0) on clips from Speech Commands v0.02 (Warden 2018, CC BY 4.0) under silence-stress conditions: 16 scenarios, 6 passed and 10 failed. The pack declares the purpose at 2026-11-24T13:17:11Z and the run at 2026-11-24T13:17:12Z, as its producer stated them. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. The pack carries no audio and no model weights, only their digests. Open model and public dataset, not a customer system. The purpose, as the pack states it: Test of a keyword-spotting model (Arm DS-CNN Small) on Speech Commands clips under silence-stress conditions, to show how a voice-control model behaves when the input is quiet or near-silent. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify show audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.reissue-2.0.json --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">59075729c36d142bbfbdb0cb63dc67ceac7ef010cca97837e77f782eb5e42006</div>
   </section>
 
-  <!--
-    THIRD SAMPLE (verify-pack-context Z.3, Option 1, decided by Axel on 2026-11-24): the
-    robot-arm pack with a stated purpose, schema 1.16, signed on the YubiHSM by Axel on
-    2026-11-24. Added beside the other samples; nothing replaced. The caption's purpose and
-    counts are read from the signed fields (tools/test_sample_purpose.py).
-  -->
-  <section id="sample-purpose">
-    <h2>A third sample: a stated purpose</h2>
-    <p>The same open robot-arm policy (ACT, from LeRobot) on the ALOHA transfer-cube task, run again in MuJoCo simulation with a stated purpose: 8 scenarios, 5 passed and 3 failed, signed with the Certanix key above on 2026-11-24. The pack declares the purpose at 2026-11-23T16:12:24Z and the run at 2026-11-23T16:12:31Z, as its producer stated them. Once it has verified, the page shows the purpose under the result, with who wrote it. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. Open research model in simulation, not a customer system.</p>
-    <p>The purpose, as the pack states it: <q>Test of a learned robot-arm control policy (ACT, from LeRobot) on the ALOHA transfer-cube task, to show how a manipulation policy behaves across task variations in simulation.</q></p>
-    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped-purpose.evidence-pack.json" download>Download the pack</a> (pack schema 1.16), then verify it above or on the command line:</p>
-<pre>certanix-verify show wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-mapped-purpose.evidence-pack.json --key certanix-hsm.pub</pre>
+  <section id="sample-3">
+    <h2>Two releases compared: release A, the current release</h2>
+    <p>An open research policy for the ALOHA robot arm (ACT, from LeRobot), run in MuJoCo simulation on eight scenarios: release A is the current one, published March 2025, re-run under the same pins as release B. 8 scenarios, 5 passed and 3 failed. Open research model in simulation, not a customer system. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-a-v3.reissue-2.0.json --key certanix-signing-key.pub</pre>
     <span class="label">SHA-256 of the file</span>
-    <div class="mono">992de93f23c4ad2f5d14480bab52a999862684984eedd1d170f49869395a447e</div>
+    <div class="mono">2c2848ce1f2e92e1f8e7db84fa6285e3ac20207780ff952aefb32143c54b9456</div>
   </section>
 
-  <!--
-    FOURTH SAMPLE (held-releases R1, released by Axel on 2026-12-08): a Drone Readiness
-    acceptance pack, release B, GNSS degradation battery, schema 1.15, signed on the YubiHSM
-    with the host offline. Added beside the other samples; nothing replaced. The caption is read
-    from the signed fields (tools/test_sample_drone.py).
-  -->
-  <section id="sample-drone">
-    <h2>A fourth sample: a drone flight controller in simulation</h2>
-    <p>A flight-controller release run in simulation: ArduPilot SITL, source commit 92b0cd788ec29406f26c6f9c31d5ceedbd1cc538, on the quadcopter manifest of a fictional manufacturer (manufacturer-a-fictional). A GNSS degradation battery: 4 scenarios, 4 passed and 0 failed, run on 2026-11-13T17:45:39Z and signed with the Certanix key above. The pack states its own limits: its assurance target reads <q>none: release evidence of SITL tests, not of any aircraft</q>, the body is <q>ArduPilot SITL quad model (simulated body)</q>, and reproducibility is not claimed. A third-party open-source autopilot in simulation, not a customer system and not an aircraft.</p>
-    <p><a href="sample/drone-readiness-release-b-gnss-jamming.evidence-pack.json" download>Download the pack</a> (pack schema 1.15), then verify it above or on the command line:</p>
-<pre>certanix-verify show drone-readiness-release-b-gnss-jamming.evidence-pack.json --key certanix-hsm.pub</pre>
+  <section id="sample-4">
+    <h2>Two releases compared: release B, July 2024</h2>
+    <p>The same open research policy for the ALOHA robot arm (ACT, from LeRobot), an earlier release, July 2024, run in MuJoCo simulation on the same eight scenarios as release A. 8 scenarios, 5 passed and 3 failed. Open research model in simulation, not a customer system. Signed on 14 December 2026 with the SLH-DSA key above. It re-issues at schema 2.0 the results of that demonstration run, unchanged.</p>
+    <p><a href="sample/wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.reissue-2.0.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3.reissue-2.0.json --key certanix-signing-key.pub</pre>
     <span class="label">SHA-256 of the file</span>
-    <div class="mono">3dcef48c3ecd71459ba24042613f469bf90b4be9dd55495e59097b0a94f768b9</div>
+    <div class="mono">ecd27986f1ffbfd09acfb94dddebfd9868d8b944ee47449b791050f46ff2f141</div>
   </section>
 
-  <!--
-    FIFTH SAMPLE (held-releases R1, released by Axel on 2026-12-08): the voice pack with a
-    stated purpose, schema 1.16, signed on the YubiHSM on 2026-11-24 (verify-pack-context Z.1).
-    Added beside the other samples; nothing replaced. The caption's purpose and counts are read
-    from the signed fields (tools/test_sample_voice.py).
-  -->
-  <section id="sample-voice">
-    <h2>A fifth sample: a voice-control model with a stated purpose</h2>
-    <p>A keyword-spotting model (Arm ML-Zoo DS-CNN Small, Apache-2.0) on clips from Speech Commands v0.02 (Warden 2018, CC BY 4.0) under silence-stress conditions: 16 scenarios, 6 passed and 10 failed, signed with the Certanix key above on 2026-11-24. The pack declares the purpose at 2026-11-24T13:17:11Z and the run at 2026-11-24T13:17:12Z, as its producer stated them. The signature shows that the purpose has not changed since signing. It does not show when it was written or that it is accurate. The pack carries no audio and no model weights, only their digests. Open model and public dataset, not a customer system.</p>
-    <p>The purpose, as the pack states it: <q>Test of a keyword-spotting model (Arm DS-CNN Small) on Speech Commands clips under silence-stress conditions, to show how a voice-control model behaves when the input is quiet or near-silent.</q></p>
-    <p><a href="sample/audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.evidence-pack.json" download>Download the pack</a> (pack schema 1.16), then verify it above or on the command line:</p>
-<pre>certanix-verify show audio-kws-speech-commands-v1-silence-stress-pergroup-s0-n80-k16-mapped-purpose.evidence-pack.json --key certanix-hsm.pub</pre>
+  <section id="sample-5">
+    <h2>Two releases compared: the delta report, A against B</h2>
+    <p>The comparison of the two signed packs above, release A as the baseline and release B as the candidate, on the same eight scenarios. Each fails 3 of 8; c034 fixed, c020 broken, six unchanged. It names each pack by the SHA-256 of its canonical signed bytes. Built and signed on 14 December 2026 with the SLH-DSA key above, from the two packs as signed that day. Open research model in simulation, not a customer system.</p>
+    <p><a href="sample/arm-compare-release-a-v3-vs-release-b-v3.reissue-2.0.delta-report.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.reissue-2.0.delta-report.json --standalone --key certanix-signing-key.pub</pre>
     <span class="label">SHA-256 of the file</span>
-    <div class="mono">08fda28d56c2800cf01b4cb6e4daa40c90ec34d0a5a9a951fd3f923e886e6c9c</div>
+    <div class="mono">e8fe421e1d7405a21d0e1b55b9e59d41d0c80df737f56ea5fe6c70ca95d833ae</div>
+  </section>
+
+  <section id="sample-6">
+    <h2>A technical file for an authorised representative</h2>
+    <p>A Liability Defence File with the profile ar-technical-file 1.0: the technical documentation an EU authorised representative keeps for a manufacturer established outside the EU. It covers release-b of the fictional manufacturer's quadcopter (manufacturer-a-quadcopter) and is built from the drone pack above alone: it names that pack by the SHA-256 of its canonical signed bytes and discloses 52 of its fields, with nothing redacted. The placed-on-market date, 2027-06-01, is declared by the manufacturer and is not checked by Certanix. Signed on 14 December 2026 with the SLH-DSA key above. As the file states, it is evidence: not advice on the law, not a certificate, and no outcome is implied by it. A fictional manufacturer and a simulated flight controller, not a customer file.</p>
+    <p><a href="sample/manufacturer-a-quadcopter-release-b.ar-technical-file.ldf.json" download>Download the sample</a> (schema 2.0), then verify it above or on the command line:</p>
+<pre>certanix-verify verify manufacturer-a-quadcopter-release-b.ar-technical-file.ldf.json --standalone --key certanix-signing-key.pub</pre>
+    <span class="label">SHA-256 of the file</span>
+    <div class="mono">464249bbfe3d6caae6f7c18a5b2a0fd2a53dfe320c083e3b4ab46f56dd0607eb</div>
   </section>
 
   <section id="trust">
@@ -305,9 +290,8 @@ certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.jso
     <ul class="plain">
       <li>The verifier, <code>certanix-verify</code>, is open source under the <a href="licence/licence.html">BSD-3-Clause-Clear</a> licence and installed from PyPI; this page runs it in your browser.</li>
       <li>No Certanix server, account or network is needed to check a pack. The command line runs on a machine with no network, and this page makes no connection once the verifier has loaded.</li>
-      <li>Signing moved to a hardware key on 4 September 2026. Packs signed before that date keep verifying against the previous key. History is signed forward, not re-signed, with one recorded exception: two sample files re-signed at the rotation.</li>
-      <li>Schemas are write-once: a published schema path never changes its bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>.</li>
-      <li>The signing root is a YubiHSM 2 in FIPS mode, <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5302">NIST CMVP certificate 5302</a>. Its public key and fingerprint are above.</li>
+      <li>Schemas are write-once: a schema path, once published, never serves other bytes, and each file's SHA-256 is listed at <a href="https://schema.certanix.eu/">schema.certanix.eu</a>. The v1 schemas left the site at release 1.0; every byte of them stays in the certanix-schemas repository, at the tags v1-published-2026-09-07 and v1-archive.</li>
+      <li>Signatures are SLH-DSA-SHA2-256s (FIPS 205), made on an offline signing host. Its public key and fingerprint are above.</li>
     </ul>
     <p><strong>Checking a pack needs nothing from Certanix.</strong></p>
 
@@ -315,26 +299,26 @@ certanix-verify verify arm-compare-release-a-v3-vs-release-b-v3.delta-report.jso
     <ul class="facts">
       <li>
         <span class="t">A signed comparison between two releases</span>
-        <span class="d">Built, and signed for the sample on 8 November 2026: what changed between two releases, scenario by scenario, and what still holds. It covers only the scenarios both releases ran. Open the second sample on this page, or run <code>certanix-verify compare</code> on its two packs.</span>
+        <span class="d">Built 8 November 2026: what changed between two releases, scenario by scenario, and what still holds. It covers only the scenarios both releases ran. Run <code>certanix-verify compare</code> on two packs.</span>
       </li>
       <li>
         <span class="t">A release step in the customer's own pipeline, with Certanix signing</span>
-        <span class="d">Built 16 to 18 October 2026, on a test key: at each release it runs the tests and writes an unsigned candidate pack and its comparison; Certanix signs; the next run verifies. Still lacking: production signing of pipeline candidates, which needs one schema addition, built and merged but not yet published, and a production queue for each customer. No example is public yet.</span>
+        <span class="d">Built 16 to 18 October 2026, on a test key: at each release it runs the tests and writes an unsigned candidate pack and its comparison; Certanix signs; the next run verifies. Still lacking: production signing of pipeline candidates and a production queue for each customer. No example is public yet.</span>
       </li>
       <li>
         <span class="t">Long-term custody with renewable timestamps</span>
-        <span class="d">Built 8 October 2026: write-once storage, RFC 3161 timestamps and a renewable evidence record (RFC 4998). Still lacking: a real timestamp authority. It has run against a test authority only, and qualified timestamps wait for a contract with a qualified EU trust service provider. The custody check is in the public verifier: <code>certanix-verify vault</code>.</span>
+        <span class="d">Built 8 October 2026: write-once storage, RFC 3161 timestamps and a renewable evidence record (RFC 4998). Still lacking: a real timestamp authority. It has run against a test authority only, and qualified timestamps wait for a contract with a qualified EU trust service provider. The custody check is in the public verifier: <code>certanix-verify vault</code>, which needs the <code>[vault]</code> extra.</span>
       </li>
       <li>
         <span class="t">The report a manufacturer receives on day one and at the end of a pilot</span>
-        <span class="d">Built 15 October 2026, released 8 December 2026: on day one from the manufacturer's answers, at the end from the signed pack, with what moved between the two. Still lacking: its legal tables are Certanix's own reading of the law, not reviewed by a lawyer, and every report says so. No example report is public yet; the pack it is built from verifies with <code>certanix-verify</code>.</span>
+        <span class="d">Built 15 October 2026, released 8 December 2026: on day one from the manufacturer's answers, at the end from the signed pack, with what moved between the two. Still lacking: the report is not yet built from a pack at schema 2.0, and its legal tables are Certanix's own reading of the law, not reviewed by a lawyer; every report says so. No example report is public yet.</span>
       </li>
     </ul>
 
     <h3>Roadmap</h3>
     <ul class="plain">
       <li>Qualified timestamps for long-term custody, from a qualified EU trust service provider.</li>
-      <li>Production signing in the customer's release pipeline, once a pack records where its bytes came from.</li>
+      <li>Production signing in the customer's release pipeline, with a production queue for each customer.</li>
     </ul>
 
     <h3>Patents</h3>

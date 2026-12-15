@@ -29,9 +29,9 @@ def test_static_text_equals_the_attributes_the_script_reads() -> None:
     assert f'<span id="sample-description">{attrs["description"]}</span>' in body
     assert f'<a id="sample-link" href="{attrs["href"]}" download>' in body
     assert f'<span id="sample-schema">{attrs["schema"]}</span>' in body
-    assert f'<pre id="sample-command">certanix-verify verify {name} --key certanix-hsm.pub</pre>' in body
+    assert f'<pre id="sample-command">certanix-verify verify {name} --key certanix-signing-key.pub</pre>' in body
     assert f'<div class="mono" id="sample-sha256">{attrs["sha256"]}</div>' in body
-    assert 'const HSM_KEY_NAME = "certanix-hsm.pub";' in (ROOT / "verify" / "app.mjs").read_text(encoding="utf-8")
+    assert 'const HSM_KEY_NAME = "certanix-signing-key.pub";' in (ROOT / "verify" / "app.mjs").read_text(encoding="utf-8")
 
 
 def test_the_named_file_is_in_the_site_with_that_digest() -> None:

@@ -1,0 +1,445 @@
+{
+  "@context": "https://schema.certanix.eu/v2/evidence-context.jsonld",
+  "@type": "EvidencePack",
+  "schemaVersion": "2.0",
+  "id": "evp:embodied:wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3:2026-11-08T17:46:25Z:reissue-2.0",
+  "subject": {
+    "tenant": "tenant-certanix-demo",
+    "device_manifest": "none",
+    "ai_policy_uri": "hf://lerobot/act_aloha_sim_transfer_cube_human@bf09d3a9c6fd382bbcae1167297f4ec88a38f650",
+    "policy_hash": "sha256:d9f89098a0ec86c4259cf6b664872fb8b22f3734863cf9024ad4884c9347d191"
+  },
+  "campaign": {
+    "campaign_id": "wp2-aloha-transfer-cube-v1-act-pergroup-s0-n40-k8-release-b-v3",
+    "scenarios_executed": 8,
+    "environments_per_scenario": 1,
+    "total_simulation_hours": 0.014166666666666666,
+    "assurance_target": null,
+    "scenario_pass_rate": 0.625,
+    "adversarial_robustness_score": null,
+    "tail_probability_estimate": null,
+    "explainability_coverage": null,
+    "dataset_diversity_score": null,
+    "dataset_diversity_uplift": null
+  },
+  "scenario_results": [
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c021",
+      "name": "AlohaTransferCube-v0",
+      "status": "failed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 1.0,
+        "sim_time_s": 8.0,
+        "steps_executed": 400.0,
+        "task_reward_max": 0.0
+      },
+      "anomalies": [],
+      "seed": 21,
+      "deterministic_hash": "ef1c3514cf0155e34af2dbff16a331a1d67c70f3f8b61eded08c9f046570a2c8"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c027",
+      "name": "AlohaTransferCube-v0",
+      "status": "failed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 1.0,
+        "sim_time_s": 8.0,
+        "steps_executed": 400.0,
+        "task_reward_max": 0.0
+      },
+      "anomalies": [],
+      "seed": 27,
+      "deterministic_hash": "accecc8ebda992c28e86e88e1307c9bd65a7379950093848adcf8a50d556d0b5"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c000",
+      "name": "AlohaTransferCube-v0",
+      "status": "passed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 4.0,
+        "sim_time_s": 5.72,
+        "steps_executed": 286.0,
+        "task_reward_max": 4.0
+      },
+      "anomalies": [],
+      "seed": 0,
+      "deterministic_hash": "b5b8ad78fa85e4e74b5b8320c49a77bb5aa355eaf80b1fa7d7137900b0b3dd70"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c011",
+      "name": "AlohaTransferCube-v0",
+      "status": "passed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 4.0,
+        "sim_time_s": 5.68,
+        "steps_executed": 284.0,
+        "task_reward_max": 4.0
+      },
+      "anomalies": [],
+      "seed": 11,
+      "deterministic_hash": "a1019a49c79f8232744b8b4defa1d88e7dc771d67ac424c35f3d26deb9022004"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c020",
+      "name": "AlohaTransferCube-v0",
+      "status": "failed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 3.0,
+        "sim_time_s": 8.0,
+        "steps_executed": 400.0,
+        "task_reward_max": 2.0
+      },
+      "anomalies": [],
+      "seed": 20,
+      "deterministic_hash": "336b922cba38d9476b11f96a14cfc98cfd2ab186c5a86a80bc9d642dc83d2be5"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c031",
+      "name": "AlohaTransferCube-v0",
+      "status": "passed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 3.0,
+        "sim_time_s": 4.32,
+        "steps_executed": 216.0,
+        "task_reward_max": 4.0
+      },
+      "anomalies": [],
+      "seed": 31,
+      "deterministic_hash": "639eb651bcbdb1a4e4d568f92f5471702264aec9d9dbbe4f3a24c40e7f0bab75"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c023",
+      "name": "AlohaTransferCube-v0",
+      "status": "passed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 4.0,
+        "sim_time_s": 5.54,
+        "steps_executed": 277.0,
+        "task_reward_max": 4.0
+      },
+      "anomalies": [],
+      "seed": 23,
+      "deterministic_hash": "b7c7f7cbe41eba8acc35f1591a844e86307b29e86fe2a3d6a826373081a5c770"
+    },
+    {
+      "scenario_id": "aloha-transfer-cube-v1-s0-c034",
+      "name": "AlohaTransferCube-v0",
+      "status": "passed",
+      "environments_executed": 1,
+      "metrics": {
+        "contact_count_max": 4.0,
+        "sim_time_s": 5.74,
+        "steps_executed": 287.0,
+        "task_reward_max": 4.0
+      },
+      "anomalies": [],
+      "seed": 34,
+      "deterministic_hash": "f1f72f77f165ffd0eda39148b73397938bbcc904e4bdef2207d4d0b393481be3"
+    }
+  ],
+  "shap_records": [],
+  "compliance_mappings": {
+    "ai_act_annex_iv": {},
+    "easa_l2_ml": {},
+    "do_178c": null,
+    "annex_iv_clauses": [],
+    "cra_annex_i_clauses": [],
+    "regulation_clauses": [
+      {
+        "framework": "machinery-regulation",
+        "instrument": "Regulation (EU) 2023/1230 (Machinery Regulation), OJ L 165, 29.6.2023, as corrected by OJ L 169, 4.7.2023",
+        "clause": "Annex IV Part A (g)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#machinery-annex-iv-a-g",
+          "legal": "Regulation (EU) 2023/1230 (CELEX 32023R1230), Annex IV, Part A, point (g)"
+        },
+        "relation": "relates-to",
+        "route": "Internal production control (module A, Art. 25(4) and Annex VI) against the Annex III essential health and safety requirements; no notified body. Annex I, Part A, points 5 and 6 concern machine learning that both ensures a safety function and is fully or partially self-evolving (recital 55); this is a frozen task policy. Applies from 20 January 2027 (Art. 54, as corrected); Directive 2006/42/EC until then.",
+        "why": "Results of tests on the control logic: the task, the success definition signed before the results, the seeds, per-scenario verdicts and the trace.",
+        "not_shown": "Which essential health and safety requirement each test verifies (the manufacturer's risk assessment, Part A (b), makes that link); tests on the physical machine.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "machinery-regulation",
+        "instrument": "Regulation (EU) 2023/1230 (Machinery Regulation), OJ L 165, 29.6.2023, as corrected by OJ L 169, 4.7.2023",
+        "clause": "Annex III 1.1.2(a)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#machinery-annex-iii-1-1-2-a",
+          "legal": "Regulation (EU) 2023/1230 (CELEX 32023R1230), Annex III, section 1.1.2(a)"
+        },
+        "relation": "relates-to",
+        "route": "Internal production control (module A, Art. 25(4) and Annex VI) against the Annex III essential health and safety requirements; no notified body. Annex I, Part A, points 5 and 6 concern machine learning that both ensures a safety function and is fully or partially self-evolving (recital 55); this is a frozen task policy. Applies from 20 January 2027 (Art. 54, as corrected); Directive 2006/42/EC until then.",
+        "why": "Fitness for its function: measured task success under the selected variations.",
+        "not_shown": "That the machine can be operated without putting persons at risk; reasonably foreseeable misuse.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "machinery-regulation",
+        "instrument": "Regulation (EU) 2023/1230 (Machinery Regulation), OJ L 165, 29.6.2023, as corrected by OJ L 169, 4.7.2023",
+        "clause": "Annex III 1.2.1, first paragraph and (c)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#machinery-annex-iii-1-2-1",
+          "legal": "Regulation (EU) 2023/1230 (CELEX 32023R1230), Annex III, section 1.2.1, first paragraph and point (c)"
+        },
+        "relation": "relates-to",
+        "route": "Internal production control (module A, Art. 25(4) and Annex VI) against the Annex III essential health and safety requirements; no notified body. Annex I, Part A, points 5 and 6 concern machine learning that both ensures a safety function and is fully or partially self-evolving (recital 55); this is a frozen task policy. Applies from 20 January 2027 (Art. 54, as corrected); Directive 2006/42/EC until then.",
+        "why": "The behaviour of the control logic across the tested variations, including the failing cases.",
+        "not_shown": "That an error in the control logic does not lead to a hazardous situation: the campaign scores task success, not hazards.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "machinery-regulation",
+        "instrument": "Regulation (EU) 2023/1230 (Machinery Regulation), OJ L 165, 29.6.2023, as corrected by OJ L 169, 4.7.2023",
+        "clause": "Annex III 1.2.1(d)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#machinery-annex-iii-1-2-1-d",
+          "legal": "Regulation (EU) 2023/1230 (CELEX 32023R1230), Annex III, section 1.2.1, point (d)"
+        },
+        "relation": "relates-to",
+        "route": "Internal production control (module A, Art. 25(4) and Annex VI) against the Annex III essential health and safety requirements; no notified body. Annex I, Part A, points 5 and 6 concern machine learning that both ensures a safety function and is fully or partially self-evolving (recital 55); this is a frozen task policy. Applies from 20 January 2027 (Art. 54, as corrected); Directive 2006/42/EC until then.",
+        "why": "The exact policy tested is pinned (weights sha256, and the weights actually loaded); a different policy is a different pack.",
+        "not_shown": "That the machine prevents modification of its settings or rules in use; the limits of the safety functions.",
+        "evidence_artifacts": [],
+        "source": null
+      },
+      {
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "clause": "Annex IV 2(g)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-annex-iv-2g",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Annex IV, point 2(g)"
+        },
+        "relation": "relates-to",
+        "route": "Likely not high-risk: Art. 6(1)(b) needs a third-party conformity assessment under the Annex I legislation, and the Machinery route for this frozen task policy is internal production control (see the Machinery entries). The Machinery Regulation is in Annex I, Section B (item 21, as amended by Regulation (EU) 2026/1744), where Art. 9, 10, 15 and Annex IV do not apply directly (Art. 2(2)). Related here as reference requirements only.",
+        "why": "The testing procedure in simulation: the task, the success definition signed before the results, the seeds, per-scenario verdicts and the trace.",
+        "not_shown": "Testing in real-world conditions (Art. 60, 60a); the gap between simulation and the real cell; test reports signed by the provider's responsible persons.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "clause": "Annex IV 1(c)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-annex-iv-1c",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Annex IV, point 1(c)"
+        },
+        "relation": "relates-to",
+        "route": "Likely not high-risk: Art. 6(1)(b) needs a third-party conformity assessment under the Annex I legislation, and the Machinery route for this frozen task policy is internal production control (see the Machinery entries). The Machinery Regulation is in Annex I, Section B (item 21, as amended by Regulation (EU) 2026/1744), where Art. 9, 10, 15 and Annex IV do not apply directly (Art. 2(2)). Related here as reference requirements only.",
+        "why": "Software versions: policy repository and revision, weights sha256, harness pins and component versions.",
+        "not_shown": "Firmware on the physical robot; requirements related to version updates.",
+        "evidence_artifacts": [],
+        "source": null
+      },
+      {
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "clause": "Annex IV 3",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-annex-iv-3",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Annex IV, point 3"
+        },
+        "relation": "relates-to",
+        "route": "Likely not high-risk: Art. 6(1)(b) needs a third-party conformity assessment under the Annex I legislation, and the Machinery route for this frozen task policy is internal production control (see the Machinery entries). The Machinery Regulation is in Annex I, Section B (item 21, as amended by Regulation (EU) 2026/1744), where Art. 9, 10, 15 and Annex IV do not apply directly (Art. 2(2)). Related here as reference requirements only.",
+        "why": "Measured task success and the failing scenarios, under the tested variations.",
+        "not_shown": "The safety of persons near the arm; foreseeable unintended outcomes in the real cell.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "clause": "Art. 9(8)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-9-8",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 9(8)"
+        },
+        "relation": "relates-to",
+        "route": "Likely not high-risk: Art. 6(1)(b) needs a third-party conformity assessment under the Annex I legislation, and the Machinery route for this frozen task policy is internal production control (see the Machinery entries). The Machinery Regulation is in Annex I, Section B (item 21, as amended by Regulation (EU) 2026/1744), where Art. 9, 10, 15 and Annex IV do not apply directly (Art. 2(2)). Related here as reference requirements only.",
+        "why": "Tested against a success criterion defined before the run.",
+        "not_shown": "The risk management system; the Machinery risk assessment.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          }
+        ],
+        "source": null
+      },
+      {
+        "framework": "ai-act",
+        "instrument": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), consolidated text CELEX 02024R1689-20260727",
+        "clause": "Art. 15(4)",
+        "clause_text_ref": {
+          "file": "references/regulation-clauses.md#ai-act-art-15-4",
+          "legal": "Regulation (EU) 2024/1689 (CELEX 02024R1689-20260727), Article 15(4)"
+        },
+        "relation": "relates-to",
+        "route": "Likely not high-risk: Art. 6(1)(b) needs a third-party conformity assessment under the Annex I legislation, and the Machinery route for this frozen task policy is internal production control (see the Machinery entries). The Machinery Regulation is in Annex I, Section B (item 21, as amended by Regulation (EU) 2026/1744), where Art. 9, 10, 15 and Annex IV do not apply directly (Art. 2(2)). Related here as reference requirements only.",
+        "why": "Resilience across the task-parameter variations the campaign selects (recorded in the coverage map).",
+        "not_shown": "Fail-safe and redundancy; behaviour outside the simulated variations.",
+        "evidence_artifacts": [
+          {
+            "type": "embodied-trace",
+            "content_id": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+          },
+          {
+            "type": "parameter-coverage-map",
+            "content_id": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+          }
+        ],
+        "source": null
+      }
+    ],
+    "frameworks_considered_not_related": [
+      {
+        "framework": "cra",
+        "reason": "The campaign tests task behaviour in simulation, not a cybersecurity property, and no SBOM or vulnerability scan is ingested."
+      }
+    ]
+  },
+  "artefacts": [
+    {
+      "type": "embodied-trace",
+      "cid": "sha256:cd89fe69dda34bbae769fa00f41974a7094e4344e272d660effd85aa5c6e1b6b"
+    },
+    {
+      "type": "parameter-coverage-map",
+      "cid": "sha256:c8a4470e825572deb8da64f52cd844e76e3265f96fb3f26fd411929e6fc11c04"
+    }
+  ],
+  "ingested_artifacts": [],
+  "provenance": {
+    "platform_version": "certanix-beta@e9b999d5",
+    "ran_at": "2026-11-08T17:46:25Z",
+    "ran_on": null,
+    "component_versions": {
+      "mujoco": "3.3.6",
+      "dm_control": "1.0.34",
+      "gym-aloha": "0.1.4",
+      "gymnasium": "1.3.0",
+      "lerobot": "0.6.1",
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "numpy": "2.2.6",
+      "PyOpenGL": "3.1.10",
+      "glfw": "2.10.2"
+    },
+    "quantum_job_ids": [],
+    "quantum_job_devices": [],
+    "quantum_beat": null,
+    "vehicle": null,
+    "selection_solver_class": null,
+    "platform_family": "macos-arm64",
+    "speed_fidelity": null,
+    "twin_fidelity": null,
+    "refusal_reason": null,
+    "harness": {
+      "harness_class": "sim-rigid-body-mujoco",
+      "provider": "mujoco",
+      "capabilities": [
+        "actuator_command",
+        "contact_pairs",
+        "joint_state",
+        "joint_velocity",
+        "object_pose",
+        "physical_interaction",
+        "rgb_camera"
+      ],
+      "pins_sha256": "a3a59a08b2fc8bf741d0c380ca8a2b10b7e259439801d2309b31f6fe72e814b8",
+      "pins_path": "tools/mujoco-pin.v3.json"
+    },
+    "task": {
+      "task_id": "AlohaTransferCube-v0",
+      "env_package": "gym-aloha",
+      "env_revision": "gym-aloha 0.1.4, PyPI gym_aloha-0.1.4-py3-none-any.whl sha256 d9044290fbccddf0be4246b5287cf0eb6b9ddee545a3d222ce8d78c93ce7125e",
+      "success_definition": "gym_aloha/env.py AlohaEnv.step: `terminated = is_success = reward == 4`. gym_aloha/tasks/sim.py TransferCubeTask.get_reward, from contact pairs: 1 = cube touches the right gripper finger; 2 = and not the table (lifted); 3 = cube touches the left gripper finger (attempted transfer); 4 = left finger and not the table (successful transfer). max_reward = 4."
+    },
+    "policy": {
+      "policy_class": "policy-learned-deterministic",
+      "repo": "lerobot/act_aloha_sim_transfer_cube_human",
+      "revision": "bf09d3a9c6fd382bbcae1167297f4ec88a38f650",
+      "weights_sha256": "d9f89098a0ec86c4259cf6b664872fb8b22f3734863cf9024ad4884c9347d191",
+      "loaded_weights_sha256": "63dd2851167c091e2dc2f2859f77f203291f06ddf93284c83fd932d8839544a8",
+      "derivation": "config.json converted from LeRobot's 2024 format by tools/embodied_assets.py convert_2024_config: type set to \"act\"; input_shapes and output_shapes become input_features and output_features (observation.images.* VISUAL, observation.state STATE, action ACTION); the per-feature normalisation modes become normalization_mapping by feature type; temporal_ensemble_momentum null becomes temporal_ensemble_coeff null; every other field is copied unchanged; the weights are not touched (applied to revision bf09d3a9c6fd382bbcae1167297f4ec88a38f650, published 2024-07-16; converted config.json sha256 d23c453b02ffdc3b0403f5b1223c7b93de620278409c0f27d0d61d2c9c629c5c); then lerobot 0.6.1 `python -m lerobot.processor.migrate_policy_normalization --pretrained-path <original> --output-dir <migrated>`, run offline (HF_HUB_OFFLINE=1) on the published revision, which moves the normalisation statistics out of the weights into processor files; then the device fields in config.json and policy_preprocessor.json are set to \"cpu\", the device inference runs on. Without that second step the migration writes whatever accelerator the deriving host auto-selects in place of the published \"cuda\" (measured: \"mps\" on macos-arm64, \"cpu\" on linux-x86_64), so the derived files differed by platform",
+      "inference_device": "cpu",
+      "deterministic_algorithms": true,
+      "num_threads": 1
+    },
+    "renderer": {
+      "backend": "glfw",
+      "gl_vendor": "Apple",
+      "gl_renderer": "Apple M1 Max",
+      "gl_version": "2.1 Metal - 90.5",
+      "camera": "top",
+      "width": 640,
+      "height": 480
+    }
+  },
+  "signing_key": {
+    "algorithm": "SLH-DSA-SHA2-256s",
+    "oid": "2.16.840.1.101.3.4.3.24",
+    "spki_sha256": "50f5f13629b6e772ce07eeae3aed89a1177706e9491495cb7e0fdb628163dd4c"
+  },
+  "signature": {
+    "algorithm": "2.16.840.1.101.3.4.3.24",
+    "key_source": "software-slh-dsa-offline",
+    "value": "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"
+  }
+}
