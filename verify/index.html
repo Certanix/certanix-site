@@ -303,22 +303,22 @@ echo $?   <span class="c"># 0 = verified; any other value is the reason it did n
       </li>
       <li>
         <span class="t">A release step in the customer's own pipeline, with Certanix signing</span>
-        <span class="d">Built 16 to 18 October 2026, on a test key: at each release it runs the tests and writes an unsigned candidate pack and its comparison; Certanix signs; the next run verifies. Still lacking: production signing of pipeline candidates, which needs one schema addition, built and merged but not yet published, and a production queue for each customer. No example is public yet.</span>
+        <span class="d">Built 16 to 18 October 2026, on a test key: at each release it runs the tests and writes an unsigned candidate pack and its comparison; Certanix signs; the next run verifies. Still lacking: production signing of pipeline candidates and a production queue for each customer. No example is public yet.</span>
       </li>
       <li>
         <span class="t">Long-term custody with renewable timestamps</span>
-        <span class="d">Built 8 October 2026: write-once storage, RFC 3161 timestamps and a renewable evidence record (RFC 4998). Still lacking: a real timestamp authority. It has run against a test authority only, and qualified timestamps wait for a contract with a qualified EU trust service provider. The custody check is in the public verifier: <code>certanix-verify vault</code>.</span>
+        <span class="d">Built 8 October 2026: write-once storage, RFC 3161 timestamps and a renewable evidence record (RFC 4998). Still lacking: a real timestamp authority. It has run against a test authority only, and qualified timestamps wait for a contract with a qualified EU trust service provider. The custody check is in the public verifier: <code>certanix-verify vault</code>, which needs the <code>[vault]</code> extra.</span>
       </li>
       <li>
         <span class="t">The report a manufacturer receives on day one and at the end of a pilot</span>
-        <span class="d">Built 15 October 2026, released 8 December 2026: on day one from the manufacturer's answers, at the end from the signed pack, with what moved between the two. Still lacking: its legal tables are Certanix's own reading of the law, not reviewed by a lawyer, and every report says so. No example report is public yet; the pack it is built from verifies with <code>certanix-verify</code>.</span>
+        <span class="d">Built 15 October 2026, released 8 December 2026: on day one from the manufacturer's answers, at the end from the signed pack, with what moved between the two. Still lacking: the report is not yet built from a pack at schema 2.0, and its legal tables are Certanix's own reading of the law, not reviewed by a lawyer; every report says so. No example report is public yet.</span>
       </li>
     </ul>
 
     <h3>Roadmap</h3>
     <ul class="plain">
       <li>Qualified timestamps for long-term custody, from a qualified EU trust service provider.</li>
-      <li>Production signing in the customer's release pipeline, once a pack records where its bytes came from.</li>
+      <li>Production signing in the customer's release pipeline, with a production queue for each customer.</li>
     </ul>
 
     <h3>Patents</h3>
